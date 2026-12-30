@@ -1,0 +1,3011 @@
+@import "tailwindcss";
+
+/* Colores de Pensando Salud (los del logo): bordó y verde, sobre blanco y
+   grises neutros. Contrastes verificados (WCAG AA):
+   - blanco sobre bordó: 7,8:1 → botones principales
+   - bordó sobre blanco: 7,8:1; sobre rosa: 6,5:1 → enlaces, números, foco
+   - verde-texto sobre verde-suave: 5,2:1 → ítem activo del menú
+   - verde sobre blanco: 3,3:1 → solo barras, íconos y bordes (nunca texto) */
+@theme {
+  /* Bordó: la acción (botones, enlaces, contadores, avatar). */
+  --color-bordo: #a01745;
+  --color-bordo-hondo: #85123a; /* hover y pressed */
+  --color-rosa: #fbe4ee; /* tintes del bordó: chips, hover, anillo de foco */
+  --color-rosa-suave: #fdf2f6; /* franjas suaves, "sin leer", atención */
+
+  /* Verde: dónde estás (ítem activo) y adornos. */
+  --color-verde: #5e9e22; /* barras, íconos y bordes */
+  --color-verde-claro: #72b22e; /* el verde del logo: adornos */
+  --color-verde-texto: #3a7310; /* texto verde */
+  --color-verde-suave: #eef6e5;
+  --color-borde-verde: #cfe5b8;
+
+  /* Ámbar: solo "Bloqueos y alertas" de Avisos directos (texto sobre suave: 6,1:1). */
+  --color-ambar-texto: #8a4b00;
+  --color-ambar-suave: #fdf1de;
+  --color-borde-ambar: #efd6a8;
+
+  /* Neutros */
+  --color-oscuro: #1f2430; /* títulos y texto fuerte */
+  --color-oscuro-hondo: #15181f;
+  --color-gris-claro: #c9ccd6; /* texto sobre oscuro */
+  --color-tinta: #262a33;
+  --color-gris: #5f6470;
+  --color-papel: #f7f7f9;
+  --color-linea: #dcdde3;
+  --color-seleccion: #f6cfe0;
+  --color-scroll: #c9ccd6;
+
+  /* Estados */
+  --color-error: #a3221c;
+  --color-ok: #1d6b3f;
+  --color-borde-atencion: #f2c4d6;
+  --color-borde-ok: #bfe0cc;
+  --color-borde-error: #f2d4d2;
+
+  /* Chips de herramientas (decorativos, alternan por posición) */
+  --color-chip-rosa-fondo: #fbe4ee;
+  --color-chip-rosa-texto: #a01745;
+  --color-chip-verde-fondo: #eaf5dc;
+  --color-chip-verde-texto: #3a7310;
+
+  /* Superficies del marco */
+  --color-superficie: #ffffff; /* área de trabajo, tarjetas */
+  --color-superficie-2: #f8f8fa; /* hover y franjas suaves */
+  --color-linea-suave: #ececf0; /* separadores internos */
+  --color-tinte-neutro: #f0f0f3;
+  --color-tinte-rojo: #fbeaea;
+  --color-tinte-ok: #e6f3ec;
+
+  --radius-chico: 8px;
+  --radius-medio: 12px;
+  --radius-grande: 16px;
+  --radius-xl: 20px;
+
+  /* Tarjetas: sombra suave con borde linea-suave; sube en hover. */
+  --shadow-tarjeta: 0 1px 2px rgb(31 36 48 / 0.04), 0 4px 16px rgb(31 36 48 / 0.06);
+  --shadow-tarjeta-hover: 0 2px 4px rgb(31 36 48 / 0.05), 0 8px 24px rgb(31 36 48 / 0.1);
+
+  /* Elevación: solo para lo que flota (menú de cuenta, modal, cajón). */
+  --shadow-flota: 0 2px 4px rgb(31 36 48 / 0.06), 0 12px 28px rgb(31 36 48 / 0.12);
+
+  /* Curvas: todo lo que entra o responde, y el cajón. Nunca ease-in. */
+  --ease-salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-cajon: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* Superficies del navegador sacadas de la paleta. */
+html {
+  scrollbar-color: var(--color-scroll) transparent;
+  accent-color: var(--color-bordo);
+}
+::selection {
+  background: var(--color-seleccion);
+  color: var(--color-tinta);
+}
+a {
+  text-underline-offset: 4px;
+}
+
+body {
+  caret-color: var(--color-bordo);
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Foco visible para navegar con teclado. */
+:focus-visible {
+  outline: 3px solid var(--color-bordo);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.sobre-oscuro :focus-visible {
+  outline-color: var(--color-verde);
+}
+
+/* Campos de formulario: 40 px de alto (44 en pantallas táctiles). En el
+   celular la letra va a 16 px para que el navegador no agrande la pantalla. */
+.campo {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--color-linea);
+  background: var(--color-superficie);
+  border-radius: var(--radius-chico);
+  padding: 8px 11px;
+  font-size: 15px;
+  color: var(--color-tinta);
+  transition:
+    border-color 150ms var(--ease-salida),
+    box-shadow 150ms var(--ease-salida);
+}
+.campo:focus-visible {
+  outline: 0;
+  border-color: var(--color-bordo);
+  box-shadow: 0 0 0 3px var(--color-rosa);
+}
+/* En motores con select personalizable (base-select), display: block apila
+   la flecha ::picker-icon en una segunda línea; flex la mantiene alineada. */
+select.campo:not([multiple]):not([size]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Contraseña con "ojito" (src/components/campo-clave.tsx): el botón va
+   adentro del campo, a la derecha, con 44 px de ancho para tocarlo fácil. */
+.campo-clave {
+  position: relative;
+}
+.campo-clave .campo {
+  padding-right: 46px;
+}
+/* Edge trae su propio ojito: se oculta para que no aparezcan dos. */
+.campo-clave .campo::-ms-reveal,
+.campo-clave .campo::-ms-clear {
+  display: none;
+}
+.campo-clave-ojo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 100%;
+  border: 0;
+  border-radius: var(--radius-chico);
+  background: none;
+  color: var(--color-gris);
+  cursor: pointer;
+  transition: color 150ms var(--ease-salida);
+}
+.campo-clave-ojo[aria-pressed="true"] {
+  color: var(--color-bordo);
+}
+@media (hover: hover) and (pointer: fine) {
+  .campo-clave-ojo:hover {
+    color: var(--color-bordo);
+  }
+}
+
+/* Botón principal: bordó con texto blanco (7,8:1). Uno por pantalla. */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-chico);
+  background: var(--color-bordo);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ease-salida),
+    transform 160ms var(--ease-salida);
+}
+.boton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.boton:active:not(:disabled) {
+  background: var(--color-bordo-hondo);
+}
+
+/* Botón de acento: verde con texto oscuro hondo (5,4:1). Solo si hace
+   falta una segunda señal; ante la duda, principal o secundario. */
+.boton-acento {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-chico);
+  background: var(--color-verde);
+  color: var(--color-oscuro-hondo);
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ease-salida),
+    transform 160ms var(--ease-salida);
+}
+.boton-acento:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Botón secundario: borde suave; en hover, borde bordó y fondo rosa. */
+.boton-sec {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-chico);
+  background: var(--color-superficie);
+  color: var(--color-oscuro);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 150ms var(--ease-salida),
+    background-color 150ms var(--ease-salida),
+    transform 160ms var(--ease-salida);
+}
+
+/* Al apretar: se achican apenas, para confirmar que el portal escuchó. */
+.boton:active:not(:disabled),
+.boton-acento:active:not(:disabled),
+.boton-sec:active {
+  transform: scale(0.97);
+}
+
+/* Hover solo con mouse (en el celular quedaría "pegado"). */
+@media (hover: hover) and (pointer: fine) {
+  .campo:hover {
+    border-color: var(--color-gris);
+  }
+  .boton:hover:not(:disabled) {
+    background: var(--color-bordo-hondo);
+  }
+  .boton-acento:hover:not(:disabled) {
+    background: var(--color-verde-claro);
+  }
+  .boton-sec:hover {
+    border-color: var(--color-bordo);
+    background: var(--color-rosa-suave);
+  }
+}
+@media (max-width: 899px) {
+  .campo {
+    font-size: 16px;
+  }
+}
+@media (pointer: coarse) {
+  .campo,
+  .boton,
+  .boton-acento,
+  .boton-sec {
+    min-height: 44px;
+  }
+}
+
+/* Enlaces y botones de acción chicos (Volver, Ver, Quitar, orden de columnas y pestañas):
+   en escritorio con mouse se ven igual; en táctil llegan a 44 px de alto. */
+.enlace-accion {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+@media (pointer: coarse), (max-width: 899px) {
+  .enlace-accion {
+    min-height: 44px;
+  }
+  /* Casillas y círculos de 20 px, y su etiqueta de 44 px de alto como mínimo.
+     Los input file ocultos no entran: se activan por su botón. */
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 20px;
+    height: 20px;
+  }
+  label:has(> input[type="checkbox"]),
+  label:has(> input[type="radio"]) {
+    min-height: 44px;
+    align-items: center;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Marco del portal: menú lateral, área central y "Lo del día".
+   MOBILE FIRST: la base es el celular (una columna, el menú es un cajón
+   desde la izquierda). Desde 900 px el menú queda fijo; desde 1200 px, en
+   el inicio, la columna del día queda fija a la derecha.
+   Estos cortes están repetidos en src/components/marco/marco.tsx.
+   ------------------------------------------------------------------ */
+.icono {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.marco {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+/* Con el cajón o el panel abiertos, el fondo no hace scroll. */
+body:has(.marco.menu-abierto),
+body:has(.marco.dia-abierto) {
+  overflow: hidden;
+}
+
+/* Menú lateral: en el celular, un cajón fijo que entra desde la izquierda. */
+.marco-nav {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: min(300px, 86vw);
+  padding: 16px 8px;
+  overflow-x: hidden;
+  overflow-y: auto; /* un menú largo (admin) en pantallas bajas hace scroll */
+  overscroll-behavior: contain;
+  background: var(--color-superficie);
+  border-right: 1px solid var(--color-linea-suave);
+  box-shadow: var(--shadow-flota);
+  transform: translateX(-102%);
+  visibility: hidden;
+  transition:
+    transform 280ms var(--ease-cajon),
+    visibility 0s 280ms;
+}
+.menu-abierto .marco-nav {
+  transform: none;
+  visibility: visible;
+  transition: transform 280ms var(--ease-cajon);
+}
+/* Nada del menú se achica: si no entra en la altura de la pantalla, el menú
+   hace scroll. Sin esto, en pantallas bajas el logo se comprimía y se pisaba
+   con el primer ítem. */
+.marco-nav > * {
+  flex-shrink: 0;
+}
+/* Más específico que .marco-icono-btn, que es relative (por el contador). */
+.marco-nav .marco-nav-cerrar {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+}
+/* Logo completo de Pensando Salud y, abajo, el nombre del portal. */
+.marco-marca {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 44px;
+  margin-bottom: 12px;
+  padding: 6px 10px;
+  border-radius: var(--radius-chico);
+  text-decoration: none;
+}
+.marco-marca img {
+  width: 132px;
+  height: auto;
+}
+.marco-marca span {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-gris);
+}
+.marco-grupo {
+  margin-top: 6px;
+}
+.marco-grupo + .marco-grupo {
+  margin-top: 16px;
+}
+.marco-grupo h2 {
+  padding: 0 10px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-gris);
+}
+.marco-grupo ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+.marco-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: var(--radius-medio);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-tinta);
+  text-decoration: none;
+  transition:
+    background-color 150ms var(--ease-salida),
+    color 150ms var(--ease-salida),
+    transform 160ms var(--ease-salida);
+}
+.marco-item .icono {
+  flex-shrink: 0;
+  color: var(--color-gris);
+}
+.marco-item:active {
+  transform: scale(0.98);
+}
+/* Ítem activo: fondo verde suave, texto e ícono verdes y una barra verde de
+   3 px a la izquierda (la única barra lateral que permite DESIGN.md). */
+.marco-item[aria-current="page"] {
+  background: var(--color-verde-suave);
+  color: var(--color-verde-texto);
+  font-weight: 650;
+}
+.marco-item[aria-current="page"] .icono {
+  color: var(--color-verde-texto);
+}
+.marco-item[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  left: 0;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--color-verde);
+}
+.marco-num {
+  margin-left: auto;
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--color-bordo);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Grupo plegable del menú (Administración): cerrado por defecto. El botón es
+   una fila entera con la flecha a la derecha (gira al abrir) y, cerrado, dice
+   cuántas opciones hay adentro, para que no parezca que faltan. Se abre solo
+   si la pantalla actual es de ese grupo. */
+.marco-grupo-boton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radius-medio);
+  background: var(--color-superficie-2);
+  color: var(--color-oscuro);
+  font-size: 13px;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-salida), border-color 150ms var(--ease-salida);
+}
+.marco-grupo-boton .marco-grupo-cuantas {
+  display: block;
+  color: var(--color-gris);
+  font-size: 12px;
+  font-weight: 500;
+}
+.marco-grupo-boton .marco-num {
+  margin-left: 0;
+}
+.marco-grupo-boton .icono {
+  width: 16px;
+  height: 16px;
+  color: var(--color-bordo);
+  transition: transform 200ms var(--ease-salida);
+}
+.marco-grupo-boton[aria-expanded="true"] .icono {
+  transform: rotate(90deg);
+}
+.marco-grupo-plegable {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms var(--ease-salida);
+}
+.marco-grupo-plegable[data-abierto] {
+  grid-template-rows: 1fr;
+}
+.marco-grupo-plegable > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.marco-grupo-plegable ul {
+  padding-top: 4px;
+}
+
+/* Pie del menú: tarjeta de ayuda y acceso discreto a Acerca del portal. */
+.marco-pie {
+  margin-top: auto;
+  padding-top: 20px;
+  display: grid;
+  gap: 8px;
+}
+.marco-ayuda {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-grande);
+  background: var(--color-verde-suave);
+  text-decoration: none;
+  transition: box-shadow 150ms var(--ease-salida);
+}
+.marco-ayuda-icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-superficie);
+  color: var(--color-verde-texto);
+}
+.marco-ayuda-texto {
+  min-width: 0;
+}
+.marco-ayuda-texto b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-oscuro);
+}
+.marco-ayuda-texto span {
+  display: block;
+  margin-top: 1px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--color-gris);
+}
+.marco-ayuda > .icono {
+  margin-left: auto;
+  color: var(--color-bordo);
+  transition: transform 200ms var(--ease-salida);
+}
+.marco-acerca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radius-medio);
+  background: var(--color-superficie-2);
+  text-decoration: none;
+  transition:
+    border-color 150ms var(--ease-salida),
+    background-color 150ms var(--ease-salida),
+    transform 160ms var(--ease-salida);
+}
+.marco-acerca:active {
+  transform: scale(0.985);
+}
+.marco-acerca > .icono {
+  width: 16px;
+  height: 16px;
+  color: var(--color-gris);
+}
+.marco-acerca-texto {
+  min-width: 0;
+}
+.marco-acerca-texto b {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--color-oscuro);
+}
+.marco-acerca-texto span {
+  display: block;
+  margin-top: 1px;
+  font-size: 11.5px;
+  line-height: 1.25;
+  color: var(--color-gris);
+}
+.marco-acerca[aria-current="page"] {
+  border-color: var(--color-borde-ok);
+  background: var(--color-verde-suave);
+}
+.marco-acerca[aria-current="page"] > .icono,
+.marco-acerca[aria-current="page"] .marco-acerca-texto b,
+.marco-acerca[aria-current="page"] .marco-acerca-texto span {
+  color: var(--color-verde-texto);
+}
+
+/* Área central */
+.marco-trabajo {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--color-papel);
+}
+/* Encabezado: en el celular, una sola fila de 60 px (☰, marca, campana, avatar);
+   el <h1> con el título de la sección queda solo para lectores de pantalla en
+   todas las páginas. */
+.marco-enc {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  padding: 8px 16px;
+  background: color-mix(in srgb, var(--color-superficie) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-linea-suave);
+}
+.marco-enc-marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  border-radius: var(--radius-chico);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--color-oscuro);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.marco-enc-marca span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* En el celular el encabezado es una sola fila: el título de la sección ya
+   se ve en la pantalla (el <h2 class="titulo"> o el hero del inicio), así que
+   el <h1> queda solo para lectores de pantalla (sigue siendo el único). */
+.marco-enc-texto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.marco-enc-grupo {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-gris);
+}
+.marco-enc-titulo {
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-oscuro);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.marco-enc-der {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* Buscador del encabezado (F3 de Baltazar): solo desde 900 px; en el
+   celular hay un botón con lupa que lleva a /buscar. */
+.marco-buscar {
+  display: none;
+}
+@media (min-width: 900px) {
+  .marco-buscar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+  }
+  .marco-buscar + .marco-enc-der {
+    margin-left: 4px;
+  }
+  .marco-buscar input {
+    width: clamp(180px, 22vw, 280px);
+    min-height: 40px;
+    border: 1px solid var(--color-linea);
+    border-radius: 999px;
+    background: var(--color-superficie);
+    padding: 8px 14px 8px 36px;
+    font-size: 14px;
+    color: var(--color-tinta);
+    transition: border-color 150ms var(--ease-salida);
+  }
+  .marco-buscar input:focus-visible {
+    outline: 2px solid var(--color-bordo);
+    outline-offset: 1px;
+    border-color: var(--color-bordo);
+  }
+  .marco-buscar .icono {
+    position: absolute;
+    left: 12px;
+    width: 18px;
+    height: 18px;
+    color: var(--color-gris);
+    pointer-events: none;
+  }
+}
+.marco-contenido {
+  flex: 1;
+  padding: clamp(18px, 2.5vw, 32px) clamp(16px, 2.5vw, 32px) 56px;
+}
+/* Ancho del contenido: 880 px para leer cómodo. Las pantallas con tablas
+   anchas se marcan con .pantalla-ancha y llegan a 1200 px. */
+.marco-contenido > .entrada {
+  max-width: 880px;
+}
+.marco-contenido > .entrada:has(.pantalla-ancha) {
+  max-width: 1200px;
+}
+
+/* Botones redondos del marco: campana, cerrar y (en el celular) el ☰. */
+.marco-icono-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border: 1px solid var(--color-linea-suave);
+  border-radius: 50%;
+  background: var(--color-superficie);
+  color: var(--color-oscuro);
+  cursor: pointer;
+  transition:
+    border-color 150ms var(--ease-salida),
+    background-color 150ms var(--ease-salida),
+    transform 160ms var(--ease-salida);
+}
+.marco-icono-btn:active {
+  transform: scale(0.97);
+}
+.marco-icono-btn.solo-celular,
+.marco-nav-cerrar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-medio);
+}
+
+/* Avatar y menú de cuenta */
+.marco-avatar-btn {
+  display: flex;
+  padding: 3px;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  background: none;
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ease-salida),
+    border-color 150ms var(--ease-salida);
+}
+.marco-avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-bordo);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 650;
+}
+.marco-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  min-width: 220px;
+  max-width: min(300px, calc(100vw - 32px));
+  padding: 6px;
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radius-medio);
+  background: var(--color-superficie);
+  box-shadow: var(--shadow-flota);
+  /* Sale del avatar (arriba a la derecha). Con transición, no keyframes,
+     para que abrir y cerrar rápido no salte. */
+  transform-origin: top right;
+  opacity: 0;
+  transform: scale(0.96);
+  visibility: hidden;
+  transition:
+    opacity 120ms var(--ease-salida),
+    transform 120ms var(--ease-salida),
+    visibility 0s 120ms;
+}
+.marco-menu[data-abierto="true"] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition:
+    opacity 160ms var(--ease-salida),
+    transform 160ms var(--ease-salida);
+}
+.marco-menu-quien {
+  margin-bottom: 4px;
+  padding: 8px 10px 10px;
+  border-bottom: 1px solid var(--color-linea-suave);
+  font-size: 14px;
+}
+.marco-menu-quien span {
+  font-size: 13px;
+  color: var(--color-gris);
+}
+.marco-menu-op {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: var(--radius-chico);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-salida);
+}
+.marco-menu-op .icono {
+  color: var(--color-gris);
+}
+
+/* "Lo del día": fuera de la columna es un panel que entra desde la derecha. */
+.marco-dia {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  width: min(340px, 92vw);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-papel);
+  box-shadow: var(--shadow-flota);
+  transform: translateX(102%);
+  visibility: hidden;
+  transition:
+    transform 280ms var(--ease-cajon),
+    visibility 0s 280ms;
+}
+.dia-abierto .marco-dia {
+  transform: none;
+  visibility: visible;
+  transition: transform 280ms var(--ease-cajon);
+}
+.marco-dia-barra {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-height: 60px;
+  padding: 0 16px;
+  background: var(--color-superficie);
+  border-bottom: 1px solid var(--color-linea-suave);
+}
+.marco-dia-nombre {
+  margin-right: auto;
+  font-weight: 650;
+  color: var(--color-oscuro);
+}
+.marco-dia-cuerpo {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 12px;
+}
+.solo-columna {
+  display: none;
+}
+
+/* Número de la campana */
+.marco-punto {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border: 2px solid var(--color-superficie);
+  border-radius: 9px;
+  background: var(--color-bordo);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* "Notificaciones del día": una fila con la fecha, otra con cuántas hay hoy
+   y, abajo, las últimas novedades (una fila por novedad, con chip redondo). */
+.hoy {
+  overflow: hidden;
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radius-grande);
+  background: var(--color-superficie);
+  box-shadow: var(--shadow-tarjeta);
+}
+.hoy-fila {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border-bottom: 1px solid var(--color-linea-suave);
+}
+.hoy-fila-icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  color: var(--color-bordo);
+}
+.hoy-fila-icono .icono {
+  width: 28px;
+  height: 28px;
+}
+.hoy-fila-titulo {
+  display: block;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--color-oscuro);
+}
+.hoy-fila-nota {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--color-gris);
+}
+.hoy-fecha::first-letter {
+  text-transform: uppercase;
+}
+.hoy-num {
+  flex: none;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-bordo);
+}
+.hoy-ultimas {
+  padding: 14px 6px 8px;
+}
+.hoy-ultimas-cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 8px;
+  padding: 0 6px 4px;
+}
+.hoy-ultimas-cab h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--color-oscuro);
+}
+.hoy-ultimas-cab h3 .icono {
+  color: var(--color-bordo);
+}
+.hoy-ultimas-cab a,
+.hoy-pie a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-bordo);
+}
+.hoy-ultimas-cab a {
+  text-decoration: underline;
+}
+/* Vencimientos del día (F1 de Baltazar): la nota bajo "Notificaciones de hoy",
+   como enlace a Mis tareas. Bordó y subrayado, como el resto de los enlaces. */
+.hoy-vencimientos {
+  font-weight: 600;
+  color: var(--color-bordo);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (pointer: coarse), (max-width: 899px) {
+  .hoy-vencimientos {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* "Marcar todas como leídas" (27/11): igual que el enlace "Ver todas", pero botón. */
+.hoy-marcar-todas {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-bordo);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.hoy-marcar-todas:disabled,
+.noti-marcar:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+.hoy-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 14px;
+}
+/* "Marcar leída" dentro de una fila sin destino (cumpleaños, efeméride). */
+.noti-marcar {
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-bordo);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.hoy-lista {
+  display: grid;
+  gap: 2px;
+}
+.hoy-error {
+  padding: 10px 18px;
+  border-top: 1px solid var(--color-linea-suave);
+  font-size: 13px;
+  color: var(--color-error);
+}
+.hoy-pie {
+  padding: 4px 18px 10px;
+  border-top: 1px solid var(--color-linea-suave);
+}
+.noti {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-medio);
+  font-size: 14px;
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 160ms var(--ease-salida);
+}
+a.noti:active {
+  transform: scale(0.99);
+}
+.noti-chip {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+}
+.noti-chip .icono {
+  width: 20px;
+  height: 20px;
+}
+.noti-titulo {
+  display: block;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--color-oscuro);
+  overflow-wrap: anywhere;
+}
+.noti-detalle {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-gris);
+}
+.noti-ir {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--color-bordo);
+}
+/* Chip: rosa para lo que hay que leer (comunicados y consultas), verde para
+   lo del calendario (cumpleaños y efemérides). */
+.noti-comunicado .noti-chip,
+.noti-consulta .noti-chip {
+  background: var(--color-chip-rosa-fondo);
+  color: var(--color-chip-rosa-texto);
+}
+.noti-cumple .noti-chip,
+.noti-efemeride .noti-chip {
+  background: var(--color-chip-verde-fondo);
+  color: var(--color-chip-verde-texto);
+}
+/* Comunicado sin leer: la fila entera con un tinte suave y la marca en bordó. */
+.noti-destacada {
+  background: var(--color-rosa-suave);
+}
+.noti-destacada .noti-detalle {
+  font-weight: 600;
+  color: var(--color-bordo);
+}
+/* Tareas: vencida con el tinte rojo (texto error, 6,44:1) y "por vencer" o
+   "completada tarde" con el de atención (bordó sobre rosa-suave, 7,11:1).
+   El chip va en blanco para que se distinga del fondo teñido. */
+.noti-tarea-error {
+  border-color: var(--color-borde-error);
+  background: var(--color-tinte-rojo);
+}
+.noti-tarea-error .noti-chip {
+  background: var(--color-superficie);
+  color: var(--color-error);
+}
+.noti-tarea-error .noti-detalle {
+  font-weight: 600;
+  color: var(--color-error);
+}
+.noti-tarea-atencion {
+  border-color: var(--color-borde-atencion);
+  background: var(--color-rosa-suave);
+}
+.noti-tarea-atencion .noti-chip {
+  background: var(--color-superficie);
+  color: var(--color-bordo);
+}
+.noti-tarea-atencion .noti-detalle {
+  font-weight: 600;
+  color: var(--color-bordo);
+}
+
+/* ------------------------------------------------------------------
+   Piezas comunes de las pantallas (título, bajada, avisos)
+   ------------------------------------------------------------------ */
+.titulo {
+  font-size: clamp(22px, 2.4vw, 27px);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-oscuro);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.bajada {
+  margin-top: 6px;
+  max-width: 62ch;
+  font-size: 15px;
+  color: var(--color-gris);
+}
+.subtitulo {
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-oscuro);
+}
+/* Avisos: un solo estilo para todo el portal. Borde fino y fondo teñido
+   según el tono, nunca una barra gruesa a un costado.
+   .aviso (neutro) · .aviso-atencion (rosa) · .aviso-ok (verde) · .aviso-error (rojo) */
+.aviso {
+  padding: 12px 14px;
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-medio);
+  background: var(--color-superficie-2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.aviso-atencion {
+  border-color: var(--color-borde-atencion);
+  background: var(--color-rosa-suave);
+}
+.aviso-ok {
+  border-color: var(--color-borde-ok);
+  background: var(--color-tinte-ok);
+}
+.aviso-error {
+  border-color: var(--color-borde-error);
+  background: var(--color-tinte-rojo);
+  color: var(--color-error);
+}
+/* Panel y tabla van en @layer components: así las utilidades de Tailwind (p-6, mt-8, etc.)
+   les pueden ganar sin necesidad de `!`. */
+@layer components {
+/* Panel: caja/ficha/formulario. Superficie blanca, borde suave, radio grande y sombra de tarjeta. */
+.panel {
+  padding: 20px;
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radius-grande);
+  background: var(--color-superficie);
+  box-shadow: var(--shadow-tarjeta);
+}
+/* Contenedor de tabla: scrollea dentro de sí mismo (la página no). Estilo de la tabla incluido;
+   cada tabla conserva su min-w propio. */
+.tabla-contenedor {
+  position: relative;
+  overflow-x: auto;
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radius-grande);
+  background: var(--color-superficie);
+  box-shadow: var(--shadow-tarjeta);
+}
+.tabla-contenedor > table > thead th {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-linea-suave);
+  background: var(--color-superficie-2);
+  color: var(--color-gris);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.tabla-contenedor > table > tbody > tr > td,
+.tabla-contenedor > table > tbody > tr > th {
+  padding: 12px 14px;
+}
+.tabla-contenedor > table > tbody > tr + tr {
+  border-top: 1px solid var(--color-linea-suave);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tabla-contenedor > table > tbody > tr:hover {
+    background: var(--color-rosa-suave);
+  }
+}
+}
+/* Desplegable (src/components/desplegable.tsx): lista de usuarios y de áreas.
+   La cabecera es una barra con borde y una flecha bordó en un círculo
+   rosa-suave que gira al abrir; dice "Mostrar"/"Ocultar". */
+.desplegable-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 10px 16px;
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radius-grande);
+  background: var(--color-superficie);
+  box-shadow: var(--shadow-tarjeta);
+  cursor: pointer;
+  list-style: none;
+  transition: border-color 150ms var(--ease-salida), box-shadow 150ms var(--ease-salida);
+}
+.desplegable-cabecera::-webkit-details-marker {
+  display: none;
+}
+.desplegable-pista {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-bordo);
+  font-size: 14px;
+  font-weight: 600;
+}
+.desplegable-flecha {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-rosa-suave);
+  transition: transform 200ms var(--ease-salida), background-color 150ms var(--ease-salida);
+}
+.desplegable-flecha .icono {
+  width: 18px;
+  height: 18px;
+}
+.desplegable[open] > .desplegable-cabecera .desplegable-flecha {
+  transform: rotate(90deg);
+}
+.desplegable-cuerpo {
+  margin-top: 12px;
+}
+.panel .desplegable-cabecera {
+  box-shadow: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .desplegable-cabecera:hover {
+    border-color: var(--color-bordo);
+  }
+  .desplegable-cabecera:hover .desplegable-flecha {
+    background: var(--color-rosa);
+  }
+  .marco-grupo-boton:hover {
+    background: var(--color-tinte-neutro);
+  }
+}
+/* Tarjeta destacada (por ejemplo, el recibo nuevo): mismo tinte, más aire. */
+.destacada {
+  padding: 20px;
+  border: 1px solid var(--color-borde-atencion);
+  border-radius: var(--radius-grande);
+  background: var(--color-rosa-suave);
+}
+.etiqueta-nuevo {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 11px;
+  background: var(--color-superficie);
+  color: var(--color-bordo);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.boton-sec.chico {
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 13px;
+  border-width: 1px;
+}
+
+/* ------------------------------------------------------------------
+   Inicio: hero, grupos de herramientas y franja de ayuda
+   ------------------------------------------------------------------ */
+.inicio {
+  max-width: 1000px;
+}
+
+/* Hero: blanco a gris suave, con un arco verde y una media luna bordó (los
+   colores del logo). El overflow recorta las formas decorativas para que
+   nunca generen scroll horizontal. */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  overflow: clip;
+  padding: 22px 20px;
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radius-xl);
+  background: linear-gradient(120deg, var(--color-superficie) 0%, var(--color-superficie-2) 60%, var(--color-verde-suave) 100%);
+}
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero::before {
+  top: -150px;
+  right: -40px;
+  width: 340px;
+  height: 340px;
+  border: 26px solid rgb(114 178 46 / 0.22);
+}
+.hero::after {
+  right: -90px;
+  bottom: -130px;
+  width: 220px;
+  height: 220px;
+  background: var(--color-bordo);
+  opacity: 0.9;
+}
+.hero-texto {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+.hero-titulo {
+  line-height: 1.1;
+}
+.hero-saludo {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gris);
+}
+.hero-nombre {
+  font-size: clamp(30px, 4.2vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-bordo);
+}
+.hero-bajada {
+  margin-top: 8px;
+  max-width: 40ch;
+  font-size: 15px;
+  color: var(--color-gris);
+}
+.hero-raya {
+  display: block;
+  width: 40px;
+  height: 3px;
+  margin-top: 14px;
+  border-radius: 11px;
+  background: var(--color-bordo);
+}
+@media (min-width: 640px) {
+  .hero {
+    min-height: 168px;
+    padding: 28px 36px;
+  }
+}
+
+.grupo {
+  margin-top: 24px;
+}
+.grupo-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.grupo-icono {
+  width: 18px;
+  height: 18px;
+  color: var(--color-bordo);
+}
+.herramientas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  .herramientas {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+}
+.tarjeta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  min-height: 64px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radius-grande);
+  background: var(--color-superficie);
+  box-shadow: var(--shadow-tarjeta);
+  text-decoration: none;
+  transition:
+    box-shadow 180ms var(--ease-salida),
+    transform 180ms var(--ease-salida);
+}
+a.tarjeta:active {
+  transform: scale(0.985);
+}
+.tarjeta-dibujo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: var(--radius-medio);
+}
+/* Color del chip: decorativo, rota por posición dentro del grupo. */
+.chip-rosa {
+  background: var(--color-chip-rosa-fondo);
+  color: var(--color-chip-rosa-texto);
+}
+.chip-verde {
+  background: var(--color-chip-verde-fondo);
+  color: var(--color-chip-verde-texto);
+}
+.tarjeta-nombre {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-oscuro);
+}
+.tarjeta-nota {
+  display: block;
+  margin-top: 1px;
+  font-size: 13px;
+  color: var(--color-gris);
+}
+.tarjeta-flecha {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--color-rosa-suave);
+  color: var(--color-bordo);
+  transition:
+    background-color 180ms var(--ease-salida),
+    border-color 180ms var(--ease-salida),
+    color 180ms var(--ease-salida),
+    transform 200ms var(--ease-salida);
+}
+.tarjeta-inactiva {
+  background: var(--color-superficie-2);
+  box-shadow: none;
+}
+.tarjeta-inactiva .tarjeta-dibujo {
+  opacity: 0.6;
+}
+
+/* Franja de ayuda al pie del inicio. */
+.otra {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 16px;
+  border: 1px solid var(--color-rosa);
+  border-radius: var(--radius-grande);
+  background: var(--color-rosa-suave);
+  box-shadow: var(--shadow-tarjeta);
+  font-size: 14px;
+  color: var(--color-gris);
+}
+.otra-icono {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: var(--radius-medio);
+  background: var(--color-superficie);
+  color: var(--color-bordo);
+}
+.otra-texto {
+  flex: 1;
+  min-width: 0;
+}
+.otra b {
+  display: block;
+  font-weight: 600;
+  color: var(--color-tinta);
+}
+@media (min-width: 640px) {
+  .otra {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+}
+
+/* Video de bienvenida (inicio): <dialog> centrado, con el video a lo ancho. */
+.bienvenida {
+  width: min(960px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 16px;
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  box-shadow: var(--shadow-flota);
+}
+.bienvenida::backdrop {
+  background: rgb(21 24 31 / 0.55);
+}
+.bienvenida[open] {
+  animation: fundido 200ms var(--ease-salida);
+}
+.bienvenida-cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.bienvenida-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-medio);
+  background: var(--color-papel);
+}
+.bienvenida-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+.instalar-dialogo {
+  width: min(460px, calc(100vw - 32px));
+}
+.instalar-pasos {
+  margin: 0;
+  padding-left: 22px;
+  list-style: decimal;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.instalar-pasos li + li {
+  margin-top: 10px;
+}
+.prestador-dialogo {
+  width: min(740px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 20px;
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  box-shadow: var(--shadow-flota);
+}
+.prestador-dialogo::backdrop {
+  background: rgb(21 24 31 / 0.55);
+}
+.prestador-dialogo[open] {
+  animation: fundido 200ms var(--ease-salida);
+}
+@media (prefers-reduced-motion: reduce) {
+  .prestador-dialogo[open] {
+    animation: none;
+  }
+}
+@media (min-width: 640px) {
+  .bienvenida,
+  .prestador-dialogo {
+    padding: 20px 24px 24px;
+  }
+}
+
+/* Telones: oscurecen lo de atrás del cajón y del panel. */
+.marco-telon {
+  position: fixed;
+  inset: 0;
+  z-index: 44;
+  background: rgb(21 24 31 / 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-salida);
+}
+.dia-abierto .marco-telon[data-para="dia"],
+.menu-abierto .marco-telon[data-para="menu"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+.marco-telon[data-para="menu"] {
+  z-index: 39;
+}
+
+.solo-celular {
+  display: grid;
+}
+
+/* Hover solo con mouse: en el celular quedaría "pegado" al tocar. */
+@media (hover: hover) and (pointer: fine) {
+  .marco-item:hover {
+    background: var(--color-tinte-neutro);
+  }
+  .marco-ayuda:hover {
+    box-shadow: inset 0 0 0 1px var(--color-verde);
+  }
+  .marco-ayuda:hover > .icono {
+    transform: translateX(2px);
+  }
+  .marco-acerca:not([aria-current="page"]):hover {
+    border-color: var(--color-linea);
+    background: var(--color-tinte-neutro);
+  }
+  .marco-icono-btn:hover {
+    border-color: var(--color-bordo);
+    background: var(--color-rosa-suave);
+  }
+  .marco-avatar-btn:hover {
+    border-color: var(--color-linea);
+    background: var(--color-superficie-2);
+  }
+  .marco-menu-op:hover {
+    background: var(--color-superficie-2);
+  }
+  a.noti:hover {
+    border-color: var(--color-linea-suave);
+    background: var(--color-superficie-2);
+  }
+  a.noti-destacada:hover {
+    border-color: var(--color-borde-atencion);
+    background: var(--color-rosa);
+  }
+  a.noti-tarea-error:hover {
+    border-color: var(--color-error);
+    background: var(--color-tinte-rojo);
+  }
+  a.noti-tarea-atencion:hover {
+    border-color: var(--color-bordo);
+    background: var(--color-rosa-suave);
+  }
+  .hoy-pie a:hover {
+    text-decoration: underline;
+  }
+  .hoy-ultimas-cab a:hover {
+    text-decoration-thickness: 2px;
+  }
+  a.tarjeta:hover {
+    box-shadow: var(--shadow-tarjeta-hover);
+    transform: translateY(-2px);
+  }
+  a.tarjeta:hover .tarjeta-flecha {
+    border-color: var(--color-bordo);
+    background: var(--color-rosa);
+    color: var(--color-bordo);
+    transform: translateX(2px);
+  }
+}
+
+/* En pantallas táctiles, los objetivos del marco suben a 44 px. */
+@media (pointer: coarse) {
+  .marco-item {
+    min-height: 44px;
+  }
+  .marco-icono-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .marco-avatar-btn {
+    padding: 5px;
+  }
+}
+
+/* ≥ 900 px: el menú queda fijo a la izquierda; ya no hay ☰ ni cajón. */
+@media (min-width: 900px) {
+  .marco {
+    grid-template-columns: 240px minmax(0, 1fr);
+  }
+  .marco-nav {
+    position: sticky;
+    inset: auto;
+    top: 0;
+    z-index: auto;
+    width: auto;
+    height: 100dvh;
+    box-shadow: none;
+    transform: none;
+    visibility: visible;
+    transition: none;
+    /* Adorno al pie: media luna bordó y arco verde, como el logo. Va al final
+       del contenido del menú (background-attachment: local): si el menú hace
+       scroll, los ítems nunca pasan por encima. El padding deja lugar a la
+       tarjeta de ayuda. */
+    padding-bottom: 104px;
+    background:
+      radial-gradient(circle at 18% calc(100% + 64px), var(--color-bordo) 0 118px, transparent 119.5px),
+      radial-gradient(circle at 100% calc(100% + 96px), transparent 0 128px, rgb(114 178 46 / 0.5) 129.5px 146px, transparent 147.5px),
+      var(--color-superficie);
+    background-attachment: local;
+  }
+  .solo-celular,
+  .marco-enc-marca,
+  .marco-nav-cerrar {
+    display: none;
+  }
+  .marco-enc {
+    flex-wrap: nowrap;
+    gap: 12px;
+    padding: 0 clamp(16px, 2.5vw, 32px);
+    min-height: 64px;
+  }
+  .marco-enc-texto {
+    position: static;
+    order: 0;
+    flex: 0 1 auto;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+  .marco-dia-barra {
+    min-height: 64px;
+  }
+}
+
+/* ≥ 1200 px, en el inicio: la columna del día queda fija a la derecha. */
+@media (min-width: 1200px) {
+  .marco.es-inicio {
+    grid-template-columns: 240px minmax(0, 1fr) 300px;
+  }
+  .es-inicio .marco-dia {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    width: auto;
+    z-index: auto;
+    border-left: 1px solid var(--color-linea-suave);
+    box-shadow: none;
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+  .es-inicio .solo-panel,
+  .es-inicio .solo-sin-columna,
+  .es-inicio .marco-telon[data-para="dia"] {
+    display: none;
+  }
+  .es-inicio .solo-columna {
+    display: block;
+  }
+  /* En el inicio ancho, las notificaciones están en la columna: no se repiten. */
+  .hoy-en-inicio {
+    display: none;
+  }
+}
+
+/* Antes de las herramientas: la tarjeta del día a lo ancho. */
+.hoy-en-inicio {
+  margin-top: 20px;
+}
+
+/* Entrada del contenido al cambiar de sección (template.tsx). */
+.entrada {
+  animation: entrada 160ms var(--ease-salida) both;
+}
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes fundido {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Mensajería: lista a la izquierda, conversación a la derecha
+   (Consultas de empleados y de admins; componente DosPaneles).
+   - Desde 1200 px (el segundo corte del marco) se ven los dos paneles.
+   - Debajo, uno solo: la lista, o la conversación si hay una abierta
+     (data-detalle="true"), con su enlace "Volver".
+   El conjunto ocupa la altura de la pantalla (menos encabezado y márgenes)
+   y cada panel hace su propio scroll: la caja del chat queda siempre abajo.
+   ------------------------------------------------------------------ */
+.mensajeria {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  height: calc(100dvh - 9.5rem);
+  min-height: 28rem;
+}
+.mensajeria-lista,
+.mensajeria-detalle {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radius-grande);
+  background: var(--color-superficie);
+  box-shadow: var(--shadow-tarjeta);
+}
+.mensajeria[data-detalle="true"] .mensajeria-lista,
+.mensajeria[data-detalle="false"] .mensajeria-detalle {
+  display: none;
+}
+@media (min-width: 1200px) {
+  .mensajeria {
+    grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+  }
+  .mensajeria[data-detalle="true"] .mensajeria-lista,
+  .mensajeria[data-detalle="false"] .mensajeria-detalle {
+    display: flex;
+  }
+  .mensajeria-volver {
+    display: none;
+  }
+}
+/* Indicaciones de teclado: no tienen sentido con el dedo. */
+@media (pointer: coarse) {
+  .solo-puntero-fino {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Presencia: mapa
+   ------------------------------------------------------------------ */
+.mapa-presencia {
+  overflow: hidden;
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radius-medio);
+  background: var(--color-superficie-2);
+}
+/* Estado vacío: va encima de la franja del mapa (220 px), sin tapar los controles. */
+.mapa-vacio {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 1000;
+  display: grid;
+  height: 220px;
+  place-content: center;
+  gap: 2px;
+  padding: 0 24px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-gris);
+  pointer-events: none;
+}
+.mapa-vacio-titulo {
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--color-oscuro);
+}
+
+/* ------------------------------------------------------------------
+   Presencia, Mi jornada, Reportes y Horarios: piezas comunes
+   Todo con los tokens de arriba. Hover solo con mouse; sin transition: all.
+   ------------------------------------------------------------------ */
+
+/* Etiqueta de estado: pastilla de 22 px con tinte y tono fuerte. El texto
+   siempre dice el estado; el color acompaña, nunca es la única señal. */
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.etiqueta-grande {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 16px;
+  font-size: 15px;
+}
+.etiqueta-punto {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+.etiqueta-ok,
+.casillero-ok {
+  border-color: var(--color-borde-ok);
+  background: var(--color-tinte-ok);
+  color: var(--color-ok);
+}
+.etiqueta-neutro,
+.casillero-neutro {
+  border-color: var(--color-linea);
+  background: var(--color-tinte-neutro);
+  color: var(--color-tinta);
+}
+.etiqueta-suave,
+.casillero-suave {
+  border-color: var(--color-linea-suave);
+  background: var(--color-superficie-2);
+  color: var(--color-gris);
+}
+.etiqueta-error,
+.casillero-error {
+  border-color: var(--color-borde-error);
+  background: var(--color-tinte-rojo);
+  color: var(--color-error);
+}
+.etiqueta-atencion,
+.casillero-atencion {
+  border-color: var(--color-borde-atencion);
+  background: var(--color-rosa-suave);
+  color: var(--color-bordo);
+}
+
+/* Círculo con iniciales. */
+.iniciales {
+  display: inline-grid;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-rosa);
+  color: var(--color-bordo);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+/* Cifras grandes: una tarjeta con el número y debajo qué cuenta. También son
+   botones de filtro (button.cifra con aria-pressed). */
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  .cifras {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .cifras.cifras-tres {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.cifra {
+  display: block;
+  min-height: 44px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radius-grande);
+  background: var(--color-superficie);
+  box-shadow: var(--shadow-tarjeta);
+  text-align: left;
+  color: var(--color-tinta);
+  transition:
+    border-color 150ms var(--ease-salida),
+    background-color 150ms var(--ease-salida);
+}
+button.cifra {
+  cursor: pointer;
+}
+button.cifra[aria-pressed="true"] {
+  border-color: var(--color-bordo);
+  background: var(--color-rosa-suave);
+  box-shadow: none;
+}
+.cifra-numero {
+  display: block;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-oscuro);
+}
+.cifra-error .cifra-numero {
+  color: var(--color-error);
+}
+.cifra-texto {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-gris);
+}
+@media (hover: hover) and (pointer: fine) {
+  button.cifra:hover {
+    border-color: var(--color-gris);
+  }
+  button.cifra[aria-pressed="true"]:hover {
+    border-color: var(--color-bordo);
+  }
+}
+
+/* Chip de filtro (atajos y filtros menores). */
+.chip-filtro {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--color-linea);
+  border-radius: 16px;
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 150ms var(--ease-salida),
+    background-color 150ms var(--ease-salida);
+}
+.chip-filtro[aria-pressed="true"] {
+  border-color: var(--color-borde-atencion);
+  background: var(--color-rosa);
+  color: var(--color-bordo);
+}
+.chip-filtro:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+@media (hover: hover) and (pointer: fine) {
+  .chip-filtro:hover:not(:disabled) {
+    border-color: var(--color-bordo);
+    background: var(--color-rosa-suave);
+  }
+}
+@media (pointer: coarse) {
+  .chip-filtro {
+    min-height: 44px;
+  }
+}
+
+/* Pestañas como control segmentado: la activa es una pastilla blanca, con
+   borde y peso mayor (se ve sin depender solo del color). */
+.segmentos {
+  display: inline-flex;
+  max-width: 100%;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-medio);
+  background: var(--color-tinte-neutro);
+}
+.segmento {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-chico);
+  background: transparent;
+  color: var(--color-gris);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ease-salida),
+    color 150ms var(--ease-salida);
+}
+.segmento[aria-selected="true"] {
+  border-color: var(--color-linea);
+  background: var(--color-superficie);
+  box-shadow: var(--shadow-tarjeta);
+  color: var(--color-oscuro);
+  font-weight: 700;
+}
+@media (hover: hover) and (pointer: fine) {
+  .segmento[aria-selected="false"]:hover {
+    color: var(--color-oscuro);
+  }
+}
+@media (pointer: coarse) {
+  .segmento {
+    min-height: 44px;
+  }
+}
+
+/* Barra de progreso de la jornada. */
+.progreso {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--color-tinte-neutro);
+}
+.progreso-relleno {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--color-verde);
+  transition: width 280ms var(--ease-salida);
+}
+
+/* Casilleros de los últimos días. */
+.casilleros {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.casillero {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 2px;
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radius-medio);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.casillero-dia {
+  text-transform: capitalize;
+}
+.casillero-numero {
+  font-size: 15px;
+  font-weight: 700;
+}
+.casillero-signo {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Fila de la semana (L M M J V S D) con entrada y salida. */
+.semana {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.semana-dia {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 2px;
+  border: 1px solid var(--color-borde-atencion);
+  border-radius: var(--radius-medio);
+  background: var(--color-rosa-suave);
+  color: var(--color-oscuro);
+  font-size: 12px;
+  font-weight: 600;
+}
+.semana-dia-letra {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-bordo);
+}
+.semana-dia-apagado {
+  border-color: var(--color-linea-suave);
+  background: var(--color-superficie-2);
+  color: var(--color-gris);
+}
+.semana-dia-apagado .semana-dia-letra {
+  color: var(--color-gris);
+}
+
+/* Días de un horario: botones redondos L M M J V S D. */
+.dia-boton {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 2px solid var(--color-linea);
+  border-radius: 50%;
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    border-color 150ms var(--ease-salida),
+    background-color 150ms var(--ease-salida);
+}
+.dia-boton[aria-pressed="true"] {
+  border-color: var(--color-bordo);
+  background: var(--color-rosa);
+  color: var(--color-bordo);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dia-boton[aria-pressed="false"]:hover {
+    border-color: var(--color-gris);
+  }
+}
+
+/* Interruptor (input checkbox con role="switch"). */
+.interruptor {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 24px;
+  margin: 0;
+  border: 1px solid var(--color-gris);
+  border-radius: 12px;
+  background: var(--color-gris-claro);
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-salida);
+}
+.interruptor::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(31 36 48 / 0.3);
+  transition: left 160ms var(--ease-salida);
+}
+.interruptor:checked {
+  border-color: var(--color-verde-texto);
+  background: var(--color-verde);
+}
+.interruptor:checked::after {
+  left: 22px;
+}
+.interruptor:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Fila de tarjeta (listas de horarios, asignaciones, excepciones y feriados). */
+.fila-tarjeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radius-medio);
+  background: var(--color-superficie);
+}
+.fila-tarjeta-alerta {
+  border-color: var(--color-borde-error);
+  background: var(--color-tinte-rojo);
+}
+
+/* El botón chico también llega a 44 px con el dedo. */
+@media (pointer: coarse) {
+  .boton-sec.chico {
+    min-height: 44px;
+  }
+}
+
+/* Persona fija a la izquierda al desplazar una tabla ancha. */
+.tabla-contenedor > table .col-fija {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--color-superficie);
+  box-shadow: 1px 0 0 var(--color-linea-suave);
+}
+.tabla-contenedor > table thead .col-fija {
+  background: var(--color-superficie-2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tabla-contenedor > table > tbody > tr:hover > .col-fija {
+    background: var(--color-rosa-suave);
+  }
+}
+.tabla-presencia th,
+.tabla-presencia td {
+  text-align: left;
+  vertical-align: middle;
+}
+.tabla-presencia .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Movimiento reducido: sin desplazamientos ni escalas; quedan los fundidos
+   de opacidad y color, que ayudan a entender qué cambió. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-property: opacity, color, background-color, border-color, visibility !important;
+  }
+  .entrada {
+    animation-name: fundido;
+  }
+  .marco-nav,
+  .marco-dia,
+  .marco-menu,
+  .hero,
+  .tarjeta,
+  .tarjeta-flecha,
+  .tarjeta-dibujo,
+  .chip-rosa,
+  .chip-verde,
+  .boton,
+  .boton-acento,
+  .boton-sec,
+  .noti,
+  .marco-item,
+  .marco-ayuda > .icono,
+  .marco-acerca,
+  .marco-icono-btn {
+    transform: none !important;
+  }
+}
+
+/* Tablas de Coberturas que en el celular (menos de 900 px, el mismo corte del menú) pasan
+   a tarjetas: el mismo marcado, sin duplicar contenido. Como `display: block` le quita la
+   semántica de tabla a algunos navegadores, el marcado lleva los roles ARIA explícitos.
+   Cada celda con `data-etiqueta` muestra su título arriba del dato; las del `<thead>` quedan
+   solo para lectores de pantalla. Con `order-N` (Tailwind) se elige qué va primero y con
+   `.celda-mitad` qué comparte renglón. En compu no cambia nada. */
+@media (max-width: 899px) {
+  .tabla-contenedor.tabla-tarjetas {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .tabla-tarjetas > table,
+  .tabla-tarjetas > table > tbody,
+  .tabla-tarjetas > table > tbody > tr > th,
+  .tabla-tarjetas > table > tbody > tr > td {
+    display: block;
+    min-width: 0;
+  }
+  .tabla-tarjetas > table {
+    width: 100%;
+  }
+  .tabla-tarjetas > table > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .tabla-contenedor.tabla-tarjetas > table > tbody > tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+    margin-bottom: 12px;
+    padding: 14px;
+    border: 1px solid var(--color-linea-suave);
+    border-radius: var(--radius-grande);
+    background: var(--color-superficie);
+    box-shadow: var(--shadow-tarjeta);
+  }
+  .tabla-contenedor.tabla-tarjetas > table > tbody > tr > th,
+  .tabla-contenedor.tabla-tarjetas > table > tbody > tr > td {
+    grid-column: 1 / -1;
+    padding: 0;
+    white-space: normal;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .tabla-contenedor.tabla-tarjetas > table > tbody > tr > .celda-mitad {
+    grid-column: span 1;
+  }
+  .tabla-contenedor.tabla-tarjetas > table > tbody > tr > td:empty {
+    display: none;
+  }
+  .tabla-tarjetas td[data-etiqueta]::before {
+    content: attr(data-etiqueta);
+    content: attr(data-etiqueta) / "";
+    display: block;
+    margin-bottom: 2px;
+    color: var(--color-gris);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  /* Todo lo que se toca llega a 44 px de alto. */
+  .tabla-tarjetas a,
+  .tabla-tarjetas button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Avisos directos: secciones, lista y lectura
+   El ancho que manda es el del contenido (@container), no el de la ventana:
+   el menú del portal ocupa lugar. Desde 720 px entran la lista y el aviso
+   lado a lado; con menos, se ve una cosa a la vez.
+   ------------------------------------------------------------------ */
+.avd {
+  container-type: inline-size;
+}
+.avd-avance {
+  --avd-texto: var(--color-verde-texto);
+  --avd-suave: var(--color-verde-suave);
+  --avd-borde: var(--color-borde-verde);
+}
+.avd-alerta {
+  --avd-texto: var(--color-ambar-texto);
+  --avd-suave: var(--color-ambar-suave);
+  --avd-borde: var(--color-borde-ambar);
+}
+.avd-decision {
+  --avd-texto: var(--color-bordo);
+  --avd-suave: var(--color-rosa);
+  --avd-borde: var(--color-borde-atencion);
+}
+.avd-icono {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--avd-suave);
+  color: var(--avd-texto);
+}
+.avd-icono svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Las tres tarjetas */
+.avd-secciones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0;
+}
+.avd-seccion {
+  display: grid;
+  grid-template-rows: 1fr auto; /* el pie de las tres queda a la misma altura */
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 14px;
+  padding: 16px;
+  border: 1px solid var(--color-linea-suave);
+  border-radius: var(--radius-grande);
+  background: var(--color-superficie);
+  box-shadow: var(--shadow-tarjeta);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 150ms var(--ease-salida),
+    transform 160ms var(--ease-salida);
+}
+.avd-seccion:active {
+  transform: scale(0.98);
+}
+.avd-seccion .avd-icono {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-medio);
+}
+.avd-seccion .avd-icono svg {
+  width: 20px;
+  height: 20px;
+}
+.avd-seccion-nombre {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--color-oscuro);
+}
+.avd-seccion-ayuda {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--color-gris);
+}
+.avd-cuenta {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-linea-suave);
+  font-size: 13px;
+  color: var(--color-gris);
+}
+.avd-cuenta-pide {
+  font-weight: 650;
+  color: var(--avd-texto);
+}
+.avd-seccion[aria-pressed="true"] {
+  border-color: var(--avd-texto);
+  background: linear-gradient(var(--avd-suave), var(--color-superficie) 70%);
+  box-shadow: 0 0 0 1px var(--avd-texto), var(--shadow-tarjeta);
+}
+.avd-seccion[aria-pressed="true"] .avd-icono,
+.avd-item[aria-current="page"] .avd-icono,
+.avd-opcion:has(:checked) .avd-icono {
+  background: var(--color-superficie);
+}
+
+/* Título de la lista, búsqueda y filtros */
+.avd-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.avd-barra-titulo {
+  margin-right: auto;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--color-oscuro);
+}
+.avd-barra-titulo > span {
+  font-weight: 500;
+  color: var(--color-gris);
+}
+.avd-busca {
+  position: relative;
+  flex: 0 1 260px;
+}
+.avd-busca svg {
+  position: absolute;
+  top: 12px;
+  left: 13px;
+  width: 20px;
+  height: 20px;
+  color: var(--color-gris);
+  pointer-events: none;
+}
+.avd-busca .campo {
+  min-height: 44px;
+  padding-left: 40px;
+  border-radius: 22px;
+}
+.avd-filtros {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+/* Lista y lectura */
+.avd-dos {
+  display: grid;
+  gap: 18px;
+}
+.avd-grupo {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--color-gris);
+}
+.avd-lista {
+  display: grid;
+  gap: 8px;
+}
+.avd-item {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 2px 12px;
+  padding: 13px 14px;
+  border: 1px solid var(--color-linea-suave);
+  border-radius: 14px;
+  background: var(--color-superficie);
+  transition:
+    border-color 150ms var(--ease-salida),
+    background-color 150ms var(--ease-salida);
+}
+.avd-item > .avd-icono {
+  grid-row: 1 / span 2;
+}
+.avd-item-titulo {
+  min-width: 0;
+  font-size: 14.5px;
+  font-weight: 550;
+  line-height: 1.35;
+  color: var(--color-oscuro);
+  overflow-wrap: anywhere;
+}
+.avd-item[data-pendiente="true"] .avd-item-titulo {
+  font-weight: 700;
+}
+.avd-item-datos {
+  grid-row: 2;
+  grid-column: 2 / -1;
+  font-size: 13px;
+  color: var(--color-gris);
+}
+.avd-item[aria-current="page"] {
+  border-color: var(--color-bordo);
+  background: var(--color-rosa-suave);
+}
+.avd-vacio {
+  padding: 36px 20px;
+  border: 1px dashed var(--color-linea);
+  border-radius: var(--radius-grande);
+  text-align: center;
+  color: var(--color-gris);
+}
+.avd-vacio strong {
+  display: block;
+  font-weight: 650;
+  color: var(--color-oscuro);
+}
+.avd-hoja {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  padding: 18px 16px;
+}
+.avd-hoja-titulo {
+  font-size: 21px;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--color-oscuro);
+  overflow-wrap: anywhere;
+}
+.avd-tipo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px 0 9px;
+  border: 1px solid var(--avd-borde);
+  border-radius: 14px;
+  background: var(--avd-suave);
+  color: var(--avd-texto);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.avd-tipo svg {
+  width: 16px;
+  height: 16px;
+}
+.avd-accion {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--avd-borde);
+  border-radius: 14px;
+  background: var(--avd-suave);
+}
+.avd-charla {
+  display: grid;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-linea-suave);
+}
+.avd-globo {
+  width: fit-content;
+  max-width: 88%;
+  padding: 10px 14px;
+  border-radius: 4px 14px 14px;
+  background: var(--color-tinte-neutro);
+  font-size: 14.5px;
+  overflow-wrap: anywhere;
+}
+.avd-globo[data-mio="true"] {
+  margin-left: auto;
+  border-radius: 14px 4px 14px 14px;
+  background: var(--color-rosa);
+}
+.avd-historial > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-bordo);
+  cursor: pointer;
+}
+
+@container (min-width: 720px) {
+  .avd-dos {
+    grid-template-columns: minmax(300px, 5fr) minmax(0, 7fr);
+  }
+  /* La hoja acompaña al bajar por la lista; si es más alta que la ventana, se desplaza sola. */
+  .avd-hoja {
+    position: sticky;
+    top: 80px;
+    max-height: calc(100dvh - 96px);
+    overflow-y: auto;
+    padding: 22px;
+  }
+  .avd-volver {
+    display: none;
+  }
+}
+@container (max-width: 719.98px) {
+  .avd-leyendo .avd-solo-lista,
+  .avd-en-lista .avd-lectura {
+    display: none;
+  }
+  .avd-filtros {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 560px) {
+  .avd-secciones {
+    gap: 8px;
+    margin: 18px 0;
+  }
+  .avd-seccion {
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    justify-items: start;
+    gap: 8px;
+    padding: 12px 11px;
+  }
+  .avd-seccion .avd-icono {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+  .avd-seccion-nombre {
+    min-height: 34px;
+    font-size: 13.5px;
+  }
+  .avd-seccion-ayuda,
+  .avd-total {
+    display: none;
+  }
+  .avd-cuenta {
+    margin-top: 0;
+    padding-top: 0;
+    border: 0;
+    font-size: 12.5px;
+  }
+  .avd-barra-titulo {
+    flex-basis: 100%;
+  }
+  .avd-busca {
+    flex: 1;
+  }
+  .avd-item {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+  .avd-item .etiqueta {
+    grid-row: 3;
+    grid-column: 2;
+    width: fit-content;
+    margin-top: 6px;
+  }
+}
+
+/* Aviso nuevo: panel al costado; en el celular, toda la pantalla. */
+.avd-panel {
+  width: min(560px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: var(--color-superficie);
+  color: var(--color-tinta);
+  box-shadow: var(--shadow-flota);
+}
+.avd-panel::backdrop {
+  background: rgb(21 24 31 / 0.4);
+}
+.avd-panel[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  animation: avd-entra 280ms var(--ease-cajon);
+}
+@keyframes avd-entra {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+.avd-panel-cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px clamp(16px, 4vw, 24px);
+  border-bottom: 1px solid var(--color-linea-suave);
+}
+.avd-panel-cab .marco-icono-btn {
+  width: 44px;
+  height: 44px;
+}
+.avd-form {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+}
+/* relative: contiene los campos de archivo ocultos; sin esto se desplaza el panel entero. */
+.avd-form-campos {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  padding: 20px clamp(16px, 4vw, 24px);
+  overflow-y: auto;
+}
+.avd-form-pie {
+  display: grid;
+  gap: 12px;
+  padding: 14px clamp(16px, 4vw, 24px);
+  border-top: 1px solid var(--color-linea-suave);
+}
+.avd-form fieldset {
+  min-width: 0;
+}
+.avd-opcion,
+.avd-tema {
+  position: relative;
+  cursor: pointer;
+}
+/* El círculo real ocupa toda la opción: se toca en cualquier parte y anda con las flechas. */
+.avd-opcion > input,
+.avd-tema > input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.avd-opcion {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radius-medio);
+  transition:
+    border-color 150ms var(--ease-salida),
+    background-color 150ms var(--ease-salida);
+}
+.avd-opcion-marca {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid #8b909c;
+  border-radius: 50%;
+  background: var(--color-superficie);
+}
+.avd-opcion:has(:checked) {
+  border-color: var(--avd-texto);
+  background: var(--avd-suave);
+  box-shadow: 0 0 0 1px var(--avd-texto);
+}
+.avd-opcion:has(:checked) .avd-opcion-marca {
+  border: 6px solid var(--avd-texto);
+}
+.avd-tema {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid var(--color-linea);
+  border-radius: 22px;
+  font-size: 14px;
+  font-weight: 550;
+  transition:
+    border-color 150ms var(--ease-salida),
+    background-color 150ms var(--ease-salida);
+}
+.avd-tema:has(:checked) {
+  border-color: var(--color-oscuro);
+  background: var(--color-oscuro);
+  color: #fff;
+}
+.avd-opcion:has(:focus-visible),
+.avd-tema:has(:focus-visible) {
+  outline: 3px solid var(--color-bordo);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .avd-seccion:hover,
+  .avd-opcion:hover {
+    border-color: var(--avd-texto);
+  }
+  .avd-item:not([aria-current="page"]):hover,
+  .avd-tema:hover {
+    border-color: var(--color-gris);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avd-panel[open] {
+    animation: none;
+  }
+}
+/* Con los colores forzados del sistema se pierde el tinte: que se note lo elegido. */
+@media (forced-colors: active) {
+  .avd-seccion[aria-pressed="true"],
+  .avd-item[aria-current="page"],
+  .avd-opcion:has(:checked),
+  .avd-tema:has(:checked) {
+    outline: 2px solid Highlight;
+  }
+}

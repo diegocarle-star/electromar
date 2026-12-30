@@ -1,0 +1,195 @@
+// Textos visibles y errores traducidos de Vacaciones. Sin "server-only".
+import type { EstadoPedido } from "./tipos";
+
+export const ERROR_GENERICO_VACACIONES = "No pudimos completar la acción. Probá de nuevo.";
+
+// Un texto por cada código que devuelve la base (migraciones 20261228120000, 20261231120000 y 20270102120000).
+export const ERRORES_VACACIONES: Record<string, string> = {
+  no_autorizado: "No tenés permiso para hacer esto.",
+  persona_invalida: "No encontramos a esa persona o ya no está activa.",
+  sin_fecha_ingreso: "Falta cargar la fecha de ingreso. Cargala antes de marcar el convenio.",
+  fecha_invalida: "Esa fecha de ingreso no es válida: va desde 1950 hasta un año adelante.",
+  fechas_invalidas:
+    "Las fechas no son válidas: tienen que empezar desde hoy (o, si las carga un administrador por otra persona, desde el 1/10 del período en curso) y terminar dentro de un año.",
+  fechas_superpuestas: "Ya hay un pedido pendiente o aprobado que cubre alguno de esos días.",
+  saldo_insuficiente: "No alcanza el saldo: esos días superan los disponibles.",
+  observaciones_largas: "Las observaciones son muy largas (máximo 500 caracteres).",
+  pedido_no_encontrado: "No encontramos ese pedido de vacaciones.",
+  no_resolves_lo_tuyo: "No podés resolver ni ajustar lo tuyo: tiene que hacerlo otro administrador.",
+  estado_invalido: "Esa decisión no es válida.",
+  transicion_invalida: "Este pedido ya cambió de estado y no admite esta acción. Actualizá la página.",
+  motivo_obligatorio: "Contá el motivo (al menos 3 letras).",
+  motivo_largo: "El motivo es muy largo (máximo 500 caracteres).",
+  dias_invalidos: "La cantidad de días no es válida: los ajustes van de -60 a 60 (sin el 0) y los días trabajados, de 0 a 366.",
+  convenio_invalido: "Marcá si la persona está o no en el convenio.",
+  anio_invalido: "Ese año no es válido: va desde 2026 hasta el año que viene.",
+};
+
+const CODIGOS = Object.keys(ERRORES_VACACIONES);
+
+export const esErrorConocidoVacaciones = (mensaje: string): boolean => CODIGOS.some((c) => mensaje.includes(c));
+
+// Busca el código de la base dentro del mensaje de error y devuelve su texto.
+export function textoDeErrorVacaciones(mensaje: string): string {
+  const codigo = CODIGOS.find((c) => mensaje.includes(c));
+  return codigo ? ERRORES_VACACIONES[codigo] : ERROR_GENERICO_VACACIONES;
+}
+
+export const NOMBRE_ESTADO_PEDIDO: Record<EstadoPedido, string> = {
+  pendiente: "Pendiente",
+  aprobada: "Aprobada",
+  rechazada: "Rechazada",
+  cancelada: "Cancelada",
+};
+
+export const TEXTOS_VACACIONES = {
+  tab: "Vacaciones",
+  nombre: "Vacaciones",
+  periodo: (anio: number) => `Vacaciones ${anio}`,
+  errorCarga: "No pudimos cargar las vacaciones. Actualizá la página para probar de nuevo.",
+  loResuelveOtro: "Lo resuelve otro administrador.",
+
+  // Mi jornada
+  tituloMias: "Mis vacaciones",
+  bajadaMias: "Los días que te corresponden, lo que te queda y tus pedidos.",
+  faltaIngreso:
+    "Todavía no está cargada tu fecha de ingreso, así que no podemos mostrarte cuántos días te corresponden. Podés pedir vacaciones igual: lo decide un administrador.",
+  ingresoFuturo: (fecha: string) => `Ingresás el ${fecha}.`,
+  periodoSinIngreso: (anio: number, fecha: string) => `Vacaciones ${anio} todavía no corresponden: el ingreso es el ${fecha}.`,
+  corresponden: "Te corresponden",
+  correspondenDeOtro: "Le corresponden",
+  tomados: "Tomados o aprobados",
+  disponible: "Saldo disponible",
+  enTramite: "En trámite",
+  antiguedad: (fecha: string, anio: number, texto: string) => `Ingresaste el ${fecha}, al 31/12/${anio} tenés ${texto} de antigüedad.`,
+  antiguedadFutura: (fecha: string, anio: number, texto: string) => `Ingresás el ${fecha}, al 31/12/${anio} vas a tener ${texto} de antigüedad.`,
+  antiguedadDeOtro: (fecha: string, anio: number, texto: string) => `Fecha de ingreso ${fecha}; antigüedad al 31/12/${anio}: ${texto}.`,
+  trabajados: (dias: string, aMano: boolean) =>
+    `Se calcula 1 día cada 20 trabajados: ${dias} ${aMano ? "(cargados a mano)" : "(contados por el portal)"}.`,
+  ajustes: "Ajustes",
+  sinAjustes: "Sin ajustes.",
+
+  // Pedido
+  pedirTitulo: "Pedir vacaciones",
+  cargarTitulo: "Cargar vacaciones por otra persona",
+  cargarBajada: "Para lo ya acordado por fuera del portal: quedan aprobadas. Las tuyas se piden en Mi jornada.",
+  persona: "Persona",
+  elegiPersona: "Elegí una persona",
+  faltaPersona: "Elegí a la persona.",
+  faltaSuIngreso: "Falta cargar su fecha de ingreso: el portal no puede calcular sus días ni controlar su saldo. Podés concederle vacaciones igual.",
+  cargarSuIngreso: "Cargar su fecha de ingreso",
+  recordarIngreso: "Acordate de cargar su fecha de ingreso: todavía falta.",
+  desde: "Desde",
+  hasta: "Hasta",
+  observaciones: "Observaciones (opcional)",
+  dias: (dias: string, anio: number) => `${dias} corridos de Vacaciones ${anio}.`,
+  disponibleEn: (anio: number, saldo: string) => `Saldo disponible en Vacaciones ${anio}: ${saldo}.`,
+  enTramiteEn: (dias: string) => `En trámite: ${dias}.`,
+  teQuedarian: (saldo: string) => `Saldo que quedaría: ${saldo}.`,
+  noAlcanza: (dias: string) => `No alcanza el saldo. Quedaría pasado por ${dias}.`,
+  tramoCorto: "Es un tramo de menos de 7 días: se puede pedir si está acordado.",
+  enviarPedido: "Enviar pedido",
+  cargar: "Cargar vacaciones",
+  enviando: "Enviando…",
+  pedidoEnviado: "Pedido enviado. Queda pendiente hasta que un administrador lo resuelva.",
+  cargaHecha: "Vacaciones cargadas y aprobadas.",
+
+  // Pedidos
+  historialMio: "Tus pedidos",
+  sinPedidosMios: "Todavía no tenés pedidos de vacaciones.",
+  cargadaPor: (nombre: string) => `Cargada por ${nombre}`,
+  resueltaPor: (nombre: string, cuando: string) => `Resolvió ${nombre}${cuando ? ` el ${cuando}` : ""}`,
+  motivo: (texto: string) => `Motivo: ${texto}`,
+  observacion: (texto: string) => `Observaciones: ${texto}`,
+  cancelarPedido: "Cancelar pedido",
+  confirmarCancelarMio: "¿Cancelar este pedido?",
+  cancelarVacaciones: "Cancelar vacaciones",
+  confirmarCancelar: "Se cancelan y los días vuelven al saldo.",
+  siCancelar: "Sí, cancelar",
+  aprobar: "Aprobar",
+  rechazar: "Rechazar",
+  confirmarRechazar: "Rechazar este pedido",
+  siRechazar: "Sí, rechazar",
+  volver: "No, volver",
+  motivoObligatorio: "Motivo",
+  motivoOpcional: "Motivo (opcional)",
+  guardando: "Guardando…",
+  cancelado: "Pedido cancelado.",
+  aprobado: "Pedido aprobado.",
+  rechazado: "Pedido rechazado.",
+  resultadoDe: (persona: string, texto: string) => `${persona}: ${texto}`,
+  escribiste: (texto: string) => `Lo que habías escrito: ${texto}`,
+
+  // Administración
+  apartados: "Apartados de Vacaciones",
+  pendientes: "Pendientes",
+  personas: "Personas",
+  historial: "Historial",
+  cargarPorOtro: "Cargar por otro",
+  bajadaPendientes: "Pedidos que esperan una decisión.",
+  sinPendientes: "No hay pedidos pendientes.",
+  saldoAntes: (saldo: string) => `Saldo disponible: ${saldo}.`,
+  saldoDespues: (saldo: string) => `Si aprobás, queda: ${saldo}.`,
+  sinSaldo: "Esta persona ya no está activa: no hay saldo para mostrar.",
+  mismasAreas: "De sus áreas, también de vacaciones en esos días:",
+  nadieMasEnAreas: "Nadie más de sus áreas está de vacaciones en esos días.",
+  cruce: "Tiene un aviso de inasistencia en esos días: revisalo antes de decidir.",
+  bajadaPersonas: "Fecha de ingreso, días y saldo de cada persona.",
+  faltanIngresos: (n: number) =>
+    `${n === 1 ? "A 1 persona le falta" : `A ${n} personas les falta`} la fecha de ingreso: el portal no puede calcular sus días ni controlar su saldo.`,
+  buscar: "Buscar por nombre",
+  sinCoincidencias: "Nadie coincide con esa búsqueda.",
+  sinPersonas: "No hay personas activas.",
+  anio: "Año",
+  ver: "Ver",
+  ingreso: "Ingreso",
+  faltaCargar: "Falta cargar",
+  noIngreso: "Todavía no ingresó",
+  colCorresponden: "Corresponden",
+  colAjustes: "Ajustes",
+  colSaldo: "Saldo",
+  verFicha: "Ver ficha",
+  verFichaDe: (nombre: string) => `Ver ficha de ${nombre}`,
+  captionPersonas: "Saldo de vacaciones por persona",
+  volverPersonas: "Volver a Personas",
+  inactiva: "Esta persona no está activa: no se le puede cargar ni ajustar nada.",
+  fechaIngreso: "Fecha de ingreso",
+  guardarIngreso: "Guardar fecha de ingreso",
+  ingresoGuardado: "Fecha de ingreso guardada.",
+  diasTrabajados: (anio: number) => `Días trabajados en ${anio}`,
+  diasTrabajadosAyuda: "Solo se usan con menos de 6 meses de antigüedad.",
+  convenioTitulo: "Convenio 108/75",
+  convenioMarca: "Está en el convenio 108/75 (Sanidad)",
+  convenioAyuda: "Se le suman los domingos: 14 días pasan a 16. Vale para todos los años.",
+  guardarConvenio: "Guardar convenio",
+  convenioGuardado: "Convenio guardado.",
+  convenioSuma: (tabla: string, domingos: string) => `Convenio 108/75: ${tabla} de la tabla más ${domingos}.`,
+  convenioSinDomingos: "Convenio 108/75: con menos de 7 días no se suman domingos.",
+  guardarDias: "Guardar días trabajados",
+  volverAlCalculo: "Volver al cálculo",
+  diasGuardados: "Días trabajados guardados.",
+  calculoRestaurado: "Se volvió al cálculo del portal.",
+  nuevoAjuste: "Nuevo ajuste",
+  ajusteDias: "Días (con signo menos para restar)",
+  ajusteMotivo: "Motivo del ajuste",
+  sumarAjuste: "Guardar ajuste",
+  ajusteGuardado: "Ajuste guardado.",
+  pedidosDelAnio: (anio: number) => `Pedidos de Vacaciones ${anio}`,
+  sinPedidos: "No hay pedidos.",
+  filtrar: "Filtrar",
+  ariaFiltrar: "Filtrar el historial",
+  todas: "Todas",
+  todos: "Todos",
+  estado: "Estado",
+  limpiarFiltros: "Limpiar filtros",
+  sinResultados: "No hay pedidos con esos filtros.",
+
+  campana: {
+    tipoEnVoz: "Vacaciones",
+    porResolver: (n: number) => (n === 1 ? "Hay un pedido de vacaciones" : `Hay ${n} pedidos de vacaciones`),
+    irAAdmin: "Ir a Vacaciones",
+    actualizado: "Se actualizó tu pedido de vacaciones",
+    cargadas: "Te cargaron vacaciones",
+    verMias: "Ver mis vacaciones",
+  },
+};

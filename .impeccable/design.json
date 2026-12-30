@@ -1,0 +1,715 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-19T19:08:51.278Z",
+  "title": "Design System: Portal empleados · Pensando Salud",
+  "extensions": {
+    "colorMeta": {
+      "bordo": {
+        "role": "primary",
+        "displayName": "Bordó institucional",
+        "canonical": "#a01745",
+        "tonalRamp": [
+          "#20050e",
+          "#480a1f",
+          "#781134",
+          "#a01745",
+          "#c6748f",
+          "#deaebe",
+          "#f1dce3",
+          "#f9f1f4"
+        ]
+      },
+      "bordo-hondo": {
+        "role": "primary",
+        "displayName": "Bordó hondo (hover y pressed)",
+        "canonical": "#85123a",
+        "tonalRamp": [
+          "#1b040c",
+          "#3c081a",
+          "#640e2c",
+          "#85123a",
+          "#b67189",
+          "#d4acba",
+          "#eddbe1",
+          "#f8f1f3"
+        ]
+      },
+      "rosa": {
+        "role": "neutral",
+        "displayName": "Rosa",
+        "canonical": "#fbe4ee",
+        "tonalRamp": [
+          "#322e30",
+          "#71676b",
+          "#bcabb3",
+          "#fbe4ee",
+          "#fdeff5",
+          "#fef6f9",
+          "#fefbfc",
+          "#fffdfe"
+        ]
+      },
+      "rosa-suave": {
+        "role": "neutral",
+        "displayName": "Rosa suave",
+        "canonical": "#fdf2f6",
+        "tonalRamp": [
+          "#333031",
+          "#726d6f",
+          "#beb6b9",
+          "#fdf2f6",
+          "#fef7fa",
+          "#fefafc",
+          "#fffdfe",
+          "#fffefe"
+        ]
+      },
+      "verde": {
+        "role": "primary",
+        "displayName": "Verde (acento, nunca texto)",
+        "canonical": "#5e9e22",
+        "tonalRamp": [
+          "#132007",
+          "#2a470f",
+          "#47771a",
+          "#5e9e22",
+          "#9ec57a",
+          "#c7ddb2",
+          "#e7f0de",
+          "#f5f9f2"
+        ]
+      },
+      "verde-claro": {
+        "role": "primary",
+        "displayName": "Verde claro del logo (adornos y hover)",
+        "canonical": "#72b22e",
+        "tonalRamp": [
+          "#172409",
+          "#335015",
+          "#568623",
+          "#72b22e",
+          "#aad182",
+          "#cee4b6",
+          "#eaf3e0",
+          "#f7faf2"
+        ]
+      },
+      "verde-texto": {
+        "role": "primary",
+        "displayName": "Verde para texto",
+        "canonical": "#3a7310",
+        "tonalRamp": [
+          "#0c1703",
+          "#1a3407",
+          "#2c560c",
+          "#3a7310",
+          "#89ab70",
+          "#baceab",
+          "#e1eadb",
+          "#f3f7f1"
+        ]
+      },
+      "verde-suave": {
+        "role": "neutral",
+        "displayName": "Verde suave",
+        "canonical": "#eef6e5",
+        "tonalRamp": [
+          "#30312e",
+          "#6b6f67",
+          "#b3b9ac",
+          "#eef6e5",
+          "#f5faef",
+          "#f9fcf6",
+          "#fcfefb",
+          "#fefefd"
+        ]
+      },
+      "oscuro": {
+        "role": "primary",
+        "displayName": "Oscuro (títulos)",
+        "canonical": "#1f2430",
+        "tonalRamp": [
+          "#06070a",
+          "#0e1016",
+          "#171b24",
+          "#1f2430",
+          "#797c83",
+          "#b1b2b7",
+          "#dddee0",
+          "#f2f2f3"
+        ]
+      },
+      "oscuro-hondo": {
+        "role": "primary",
+        "displayName": "Oscuro hondo (texto sobre verde)",
+        "canonical": "#15181f",
+        "tonalRamp": [
+          "#040506",
+          "#090b0e",
+          "#101217",
+          "#15181f",
+          "#737479",
+          "#adaeb1",
+          "#dcdcdd",
+          "#f1f1f2"
+        ]
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#f7f7f9",
+        "tonalRamp": [
+          "#313132",
+          "#6f6f70",
+          "#b9b9bb",
+          "#f7f7f9",
+          "#fafafb",
+          "#fcfcfd",
+          "#fefefe",
+          "#ffffff"
+        ]
+      },
+      "superficie": {
+        "role": "neutral",
+        "displayName": "Superficie (la mesa)",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "superficie-2": {
+        "role": "neutral",
+        "displayName": "Superficie suave",
+        "canonical": "#f8f8fa",
+        "tonalRamp": [
+          "#323232",
+          "#707071",
+          "#bababc",
+          "#f8f8fa",
+          "#fbfbfc",
+          "#fdfdfd",
+          "#fefefe",
+          "#ffffff"
+        ]
+      },
+      "linea": {
+        "role": "neutral",
+        "displayName": "Línea",
+        "canonical": "#dcdde3",
+        "tonalRamp": [
+          "#2c2c2d",
+          "#636366",
+          "#a5a6aa",
+          "#dcdde3",
+          "#eaebee",
+          "#f3f3f5",
+          "#fafafb",
+          "#fdfdfd"
+        ]
+      },
+      "linea-suave": {
+        "role": "neutral",
+        "displayName": "Línea suave",
+        "canonical": "#ececf0",
+        "tonalRamp": [
+          "#2f2f30",
+          "#6a6a6c",
+          "#b1b1b4",
+          "#ececf0",
+          "#f4f4f6",
+          "#f8f8fa",
+          "#fcfcfd",
+          "#fefefe"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#262a33",
+        "tonalRamp": [
+          "#08080a",
+          "#111317",
+          "#1d2026",
+          "#262a33",
+          "#7d7f85",
+          "#b3b4b8",
+          "#dedfe0",
+          "#f2f2f3"
+        ]
+      },
+      "gris": {
+        "role": "neutral",
+        "displayName": "Gris",
+        "canonical": "#5f6470",
+        "tonalRamp": [
+          "#131416",
+          "#2b2d32",
+          "#474b54",
+          "#5f6470",
+          "#9fa2a9",
+          "#c7c9cd",
+          "#e7e8ea",
+          "#f5f6f6"
+        ]
+      },
+      "gris-claro": {
+        "role": "neutral",
+        "displayName": "Gris claro sobre oscuro",
+        "canonical": "#c9ccd6",
+        "tonalRamp": [
+          "#28292b",
+          "#5a5c60",
+          "#9799a1",
+          "#c9ccd6",
+          "#dfe0e6",
+          "#ecedf1",
+          "#f7f7f9",
+          "#fcfcfd"
+        ]
+      },
+      "tinte-neutro": {
+        "role": "neutral",
+        "displayName": "Tinte neutro",
+        "canonical": "#f0f0f3",
+        "tonalRamp": [
+          "#303031",
+          "#6c6c6d",
+          "#b4b4b6",
+          "#f0f0f3",
+          "#f6f6f8",
+          "#fafafb",
+          "#fdfdfd",
+          "#fefefe"
+        ]
+      },
+      "tinte-ok": {
+        "role": "neutral",
+        "displayName": "Tinte verde",
+        "canonical": "#e6f3ec",
+        "tonalRamp": [
+          "#1e2e26",
+          "#325341",
+          "#427a5c",
+          "#50a477",
+          "#79b997",
+          "#a5cab6",
+          "#cedfd6",
+          "#f0f4f2"
+        ]
+      },
+      "tinte-rojo": {
+        "role": "neutral",
+        "displayName": "Tinte rojo",
+        "canonical": "#fbeaea",
+        "tonalRamp": [
+          "#351717",
+          "#622222",
+          "#942828",
+          "#cc2929",
+          "#d65c5c",
+          "#db9494",
+          "#e7c6c6",
+          "#f6eeee"
+        ]
+      },
+      "borde-atencion": {
+        "role": "neutral",
+        "displayName": "Borde de atención (rosa)",
+        "canonical": "#f2c4d6",
+        "tonalRamp": [
+          "#30272b",
+          "#6d5860",
+          "#b693a1",
+          "#f2c4d6",
+          "#f7dce6",
+          "#faeaf1",
+          "#fdf6f9",
+          "#fefbfd"
+        ]
+      },
+      "borde-ok": {
+        "role": "neutral",
+        "displayName": "Borde verde",
+        "canonical": "#bfe0cc",
+        "tonalRamp": [
+          "#1f2e25",
+          "#32533f",
+          "#437a58",
+          "#51a472",
+          "#7ab892",
+          "#a5cab4",
+          "#cedfd4",
+          "#f0f4f2"
+        ]
+      },
+      "borde-error": {
+        "role": "neutral",
+        "displayName": "Borde rojo",
+        "canonical": "#f2d4d2",
+        "tonalRamp": [
+          "#321c1a",
+          "#5c2c28",
+          "#8a3832",
+          "#bc4138",
+          "#cb6e67",
+          "#d59e9b",
+          "#e4cbc9",
+          "#f5efef"
+        ]
+      },
+      "ok": {
+        "role": "tertiary",
+        "displayName": "Verde OK",
+        "canonical": "#1d6b3f",
+        "tonalRamp": [
+          "#1a3325",
+          "#275d3f",
+          "#318c58",
+          "#36bf72",
+          "#66cc92",
+          "#99d6b4",
+          "#c8e4d4",
+          "#eff6f2"
+        ]
+      },
+      "error": {
+        "role": "tertiary",
+        "displayName": "Rojo error",
+        "canonical": "#a3221c",
+        "tonalRamp": [
+          "#361817",
+          "#642421",
+          "#972b26",
+          "#cf2d26",
+          "#d85f5a",
+          "#dd9692",
+          "#e7c7c5",
+          "#f6eeee"
+        ]
+      },
+      "seleccion": {
+        "role": "neutral",
+        "displayName": "Selección y halo de foco",
+        "canonical": "#f6cfe0",
+        "tonalRamp": [
+          "#31292d",
+          "#6f5d65",
+          "#b99ba8",
+          "#f6cfe0",
+          "#fae2ec",
+          "#fceef4",
+          "#fef8fa",
+          "#fefcfd"
+        ]
+      },
+      "chip-rosa-fondo": {
+        "role": "neutral",
+        "displayName": "Chip rosa, fondo",
+        "canonical": "#fbe4ee",
+        "tonalRamp": [
+          "#322e30",
+          "#71676b",
+          "#bcabb3",
+          "#fbe4ee",
+          "#fdeff5",
+          "#fef6f9",
+          "#fefbfc",
+          "#fffdfe"
+        ]
+      },
+      "chip-rosa-texto": {
+        "role": "tertiary",
+        "displayName": "Chip rosa, ícono",
+        "canonical": "#a01745",
+        "tonalRamp": [
+          "#20050e",
+          "#480a1f",
+          "#781134",
+          "#a01745",
+          "#c6748f",
+          "#deaebe",
+          "#f1dce3",
+          "#f9f1f4"
+        ]
+      },
+      "chip-verde-fondo": {
+        "role": "neutral",
+        "displayName": "Chip verde, fondo",
+        "canonical": "#eaf5dc",
+        "tonalRamp": [
+          "#2f312c",
+          "#696e63",
+          "#b0b8a5",
+          "#eaf5dc",
+          "#f2f9ea",
+          "#f8fcf3",
+          "#fcfefa",
+          "#fefefd"
+        ]
+      },
+      "chip-verde-texto": {
+        "role": "tertiary",
+        "displayName": "Chip verde, ícono",
+        "canonical": "#3a7310",
+        "tonalRamp": [
+          "#0c1703",
+          "#1a3407",
+          "#2c560c",
+          "#3a7310",
+          "#89ab70",
+          "#baceab",
+          "#e1eadb",
+          "#f3f7f1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Solo el número de notificaciones de hoy, en bordó."
+      },
+      "headline": {
+        "displayName": "Título de pantalla",
+        "purpose": "El <h2 class=\"titulo\"> de cada pantalla."
+      },
+      "title": {
+        "displayName": "Título de sección",
+        "purpose": "El <h1> del encabezado y los nombres de tarjetas."
+      },
+      "body": {
+        "displayName": "Texto",
+        "purpose": "Texto corrido y bajadas, hasta 62ch."
+      },
+      "label": {
+        "displayName": "Etiqueta",
+        "purpose": "Ítems del menú, botones y opciones."
+      },
+      "caption": {
+        "displayName": "Rótulo chico",
+        "purpose": "Grupos del menú, grupo del encabezado, contadores y el saludo en mayúsculas del hero."
+      },
+      "display": {
+        "displayName": "Nombre del hero",
+        "purpose": "Solo el nombre grande del saludo en el hero del inicio."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tarjeta",
+        "value": "0 1px 2px rgb(31 36 48 / 0.04), 0 4px 16px rgb(31 36 48 / 0.06)",
+        "purpose": "Tarjetas, hero y notificaciones, siempre con borde linea-suave."
+      },
+      {
+        "name": "tarjeta-hover",
+        "value": "0 2px 4px rgb(31 36 48 / 0.05), 0 8px 24px rgb(31 36 48 / 0.10)",
+        "purpose": "Tarjeta al pasar el mouse, junto con subir 2 px."
+      },
+      {
+        "name": "flota",
+        "value": "0 2px 4px rgb(31 36 48 / 0.06), 0 12px 28px rgb(31 36 48 / 0.12)",
+        "purpose": "Solo lo que flota: menú de cuenta, cajón del menú y panel Lo del día."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-salida",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Todo lo que entra o responde (160 ms al apretar, 160 ms el cambio de pantalla)."
+      },
+      {
+        "name": "ease-cajon",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Cajón del menú y panel del día (280 ms)."
+      },
+      {
+        "name": "entrada",
+        "value": "opacity 0→1 y translateY(4px)→0, 160 ms",
+        "purpose": "Contenido al cambiar de sección (template.tsx). Con movimiento reducido, solo el fundido."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "menu-fijo",
+        "value": "900px",
+        "purpose": "Mobile first. Desde acá el menú queda fijo a la izquierda; por debajo es cajón."
+      },
+      {
+        "name": "columna-dia",
+        "value": "1200px",
+        "purpose": "Desde acá, en el inicio, la columna del día queda fija a la derecha."
+      }
+    ],
+    "radii": [
+      {
+        "name": "chico",
+        "value": "8px"
+      },
+      {
+        "name": "medio",
+        "value": "12px"
+      },
+      {
+        "name": "grande",
+        "value": "16px"
+      },
+      {
+        "name": "xl",
+        "value": "20px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "La acción principal de la pantalla, en bordó; uno por pantalla.",
+      "html": "<button class=\"ds-boton\">Enviar consulta</button>",
+      "css": ".ds-boton{font-family:'Instrument Sans Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 18px;border:0;border-radius:8px;background:#a01745;color:#fff;font-size:14px;font-weight:650;cursor:pointer;transition:background-color 150ms ease,transform 160ms cubic-bezier(.23,1,.32,1)}.ds-boton:hover{background:#85123a}.ds-boton:active{transform:scale(.97)}.ds-boton:focus-visible{outline:3px solid #a01745;outline-offset:2px}"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Todas las demás acciones.",
+      "html": "<button class=\"ds-boton-sec\">Ver cómo queda</button>",
+      "css": ".ds-boton-sec{font-family:'Instrument Sans Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid #dcdde3;border-radius:8px;background:#fff;color:#1f2430;font-size:14px;font-weight:600;cursor:pointer;transition:border-color 150ms ease,background-color 150ms ease,transform 160ms cubic-bezier(.23,1,.32,1)}.ds-boton-sec:hover{border-color:#a01745;background:#fdf2f6}.ds-boton-sec:active{transform:scale(.97)}.ds-boton-sec:focus-visible{outline:3px solid #a01745;outline-offset:2px}"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campos de formularios y búsquedas.",
+      "html": "<label class=\"ds-etiq\">Buscar<input class=\"ds-campo\" placeholder=\"Prestador, CUIT o número de factura\"></label>",
+      "css": ".ds-etiq{font-family:'Instrument Sans Variable',ui-sans-serif,system-ui,sans-serif;display:grid;gap:6px;font-size:14px;font-weight:600;color:#262a33}.ds-campo{font-family:'Instrument Sans Variable',ui-sans-serif,system-ui,sans-serif;min-height:40px;padding:8px 11px;border:1px solid #dcdde3;border-radius:8px;background:#fff;color:#262a33;font-size:15px;font-weight:400;transition:border-color 150ms ease,box-shadow 150ms ease}.ds-campo:hover{border-color:#5f6470}.ds-campo:focus-visible{outline:0;border-color:#a01745;box-shadow:0 0 0 3px #f6cfe0}"
+    },
+    {
+      "name": "Menú lateral",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Menú blanco de 240 px con borde derecho y el logo oficial arriba; el activo en verde suave con barra verde de 3 px. Al pie van la tarjeta de ayuda y el acceso compacto «Acerca del portal». Desde 900 px cierra al pie con una media luna bordó y un arco verde de adorno.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-item\" aria-current=\"page\" href=\"#\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/></svg>Inicio</a><p class=\"ds-grupo\">Lo mío</p><a class=\"ds-item\" href=\"#\"><svg viewBox=\"0 0 24 24\"><path d=\"M6 2.5h12v19l-3-2-3 2-3-2-3 2zM9 7.5h6M9 11.5h6M9 15.5h3\"/></svg>Mis recibos</a><a class=\"ds-item\" href=\"#\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 5h16v11H9l-5 4z\"/></svg>Mis consultas<span class=\"ds-num\">1</span></a></nav>",
+      "css": ".ds-nav{font-family:'Instrument Sans Variable',ui-sans-serif,system-ui,sans-serif;display:grid;gap:2px;width:240px;padding:12px;background:#fff;border-right:1px solid #ececf0}.ds-grupo{margin:12px 0 2px;padding:0 10px;font-size:12px;font-weight:600;color:#5f6470}.ds-item{position:relative;display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:8px;color:#262a33;font-size:14px;font-weight:500;text-decoration:none;transition:background-color 150ms ease,transform 160ms cubic-bezier(.23,1,.32,1)}.ds-item svg{width:18px;height:18px;fill:none;stroke:#5f6470;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.ds-item:hover{background:#f0f0f3}.ds-item:active{transform:scale(.98)}.ds-item[aria-current=page]{background:#eef6e5;color:#3a7310;font-weight:650}.ds-item[aria-current=page]::before{content:\"\";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#5e9e22}.ds-item[aria-current=page] svg{stroke:#3a7310}.ds-item:focus-visible{outline:3px solid #a01745;outline-offset:2px}.ds-num{margin-left:auto;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#a01745;color:#fff;font-size:12px;font-weight:700}"
+    },
+    {
+      "name": "Tarjeta de herramienta",
+      "kind": "card",
+      "refersTo": "tool-card",
+      "description": "Herramientas del inicio: chip rosa o verde alternado, nombre y flecha bordó en círculo; toda la tarjeta es el enlace.",
+      "html": "<a class=\"ds-tarjeta\" href=\"#\"><span class=\"ds-dibujo\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 8h13M13 4l4 4-4 4\"/><path d=\"M20 16H7M11 12l-4 4 4 4\"/></svg></span><span class=\"ds-nombre\">Convertidor Farmanexus</span><span class=\"ds-flecha\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12h14m-5-5 5 5-5 5\"/></svg></span></a>",
+      "css": ".ds-tarjeta{font-family:'Instrument Sans Variable',ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;gap:14px;max-width:360px;padding:16px;border:1px solid #ececf0;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgb(31 36 48/.04),0 4px 16px rgb(31 36 48/.06);text-decoration:none;transition:box-shadow 180ms ease,transform 160ms cubic-bezier(.23,1,.32,1)}.ds-tarjeta svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.ds-dibujo{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fbe4ee;color:#a01745}.ds-dibujo svg{width:22px;height:22px}.ds-nombre{flex:1;font-size:15px;font-weight:650;letter-spacing:-.01em;color:#262a33}.ds-flecha{display:grid;place-items:center;width:30px;height:30px;border:1px solid #fdf2f6;border-radius:50%;background:#fdf2f6;color:#a01745;transition:background-color 180ms ease,color 180ms ease,transform 200ms cubic-bezier(.23,1,.32,1)}.ds-flecha svg{width:16px;height:16px}.ds-tarjeta:hover{box-shadow:0 2px 4px rgb(31 36 48/.05),0 8px 24px rgb(31 36 48/.10);transform:translateY(-2px)}.ds-tarjeta:hover .ds-flecha{background:#fbe4ee;border-color:#a01745;color:#a01745;transform:translateX(2px)}.ds-tarjeta:active{transform:scale(.985)}.ds-tarjeta:focus-visible{outline:3px solid #a01745;outline-offset:2px}"
+    },
+    {
+      "name": "Hero del inicio",
+      "kind": "custom",
+      "refersTo": "hero",
+      "description": "Saludo en mayúsculas chicas, nombre grande en bordó, raya bordó y, de adorno, un arco verde y una media luna bordó (sin ilustración).",
+      "html": "<section class=\"ds-hero\"><div><p class=\"ds-saludo\">Buen día,</p><h2 class=\"ds-nombre-hero\">Baltazar</h2><p class=\"ds-bajada\">Todo lo que necesitás está acá.</p><span class=\"ds-linea\"></span></div><svg class=\"ds-ilus\" viewBox=\"0 0 120 100\" aria-hidden=\"true\"><circle cx=\"70\" cy=\"50\" r=\"36\" fill=\"#fff\" opacity=\".7\"/><rect x=\"54\" y=\"28\" width=\"32\" height=\"44\" rx=\"8\" fill=\"#a01745\" opacity=\".16\"/><path d=\"M70 36v28M56 50h28\" stroke=\"#a01745\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"26\" cy=\"72\" r=\"8\" fill=\"#72b22e\"/></svg></section>",
+      "css": ".ds-hero{font-family:'Instrument Sans Variable',ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:620px;padding:24px 28px;border:1px solid #ececf0;border-radius:20px;background:linear-gradient(120deg,#fff,#f8f8fa,#eef6e5);box-shadow:0 1px 2px rgb(31 36 48/.04),0 4px 16px rgb(31 36 48/.06);color:#1f2430}.ds-saludo{margin:0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#5f6470}.ds-nombre-hero{margin:2px 0 6px;font-size:36px;font-weight:700;line-height:1.05;letter-spacing:-.03em;color:#a01745}.ds-bajada{margin:0 0 14px;font-size:15px;color:#262a33}.ds-linea{display:block;width:40px;height:3px;border-radius:3px;background:#a01745}.ds-ilus{width:120px;height:100px;flex:none}"
+    },
+    {
+      "name": "Aviso",
+      "kind": "custom",
+      "refersTo": "notice",
+      "description": "Un solo estilo de aviso, con tono: neutro, atención, ok o error.",
+      "html": "<div class=\"ds-avisos\"><p class=\"ds-aviso ds-atencion\">Esta consulta la leen los administradores. No escribas datos de afiliados.</p><p class=\"ds-aviso ds-ok\">Se guardó el cambio.</p><p class=\"ds-aviso ds-error\">El usuario o la contraseña no coinciden.</p></div>",
+      "css": ".ds-avisos{font-family:'Instrument Sans Variable',ui-sans-serif,system-ui,sans-serif;display:grid;gap:10px;max-width:520px}.ds-aviso{margin:0;padding:12px 14px;border:1px solid #dcdde3;border-radius:12px;background:#f8f8fa;color:#262a33;font-size:14px;line-height:1.5}.ds-atencion{border-color:#f2c4d6;background:#fdf2f6}.ds-ok{border-color:#bfe0cc;background:#e6f3ec}.ds-error{border-color:#f2d4d2;background:#fbeaea;color:#a3221c}"
+    },
+    {
+      "name": "Notificaciones del día",
+      "kind": "custom",
+      "refersTo": "notice",
+      "description": "Fecha, cuántas notificaciones hay hoy y las últimas novedades, una fila por novedad con chip redondo rosa o verde. Las tareas van primero, con la fila teñida: rojo si venció, rosa-suave si está por vencer o se completó tarde.",
+      "html": "<section class=\"ds-hoy\"><div class=\"ds-fila\"><span class=\"ds-ic\">▦</span><span><b>Jueves, 19 de noviembre</b><small>Fecha actual</small></span></div><div class=\"ds-fila\"><span class=\"ds-ic\">◔</span><span class=\"ds-num\">2</span><span><b>Notificaciones de hoy</b><small>Tenés novedades sin leer</small></span></div><div class=\"ds-ult\"><div class=\"ds-ucab\"><b>Últimas novedades</b><a href=\"#\">Ver todas →</a></div><a class=\"ds-noti ds-destacada\" href=\"#\"><span class=\"ds-chip ds-rosa\">✉</span><span><b>Cierre de mes: fechas de carga</b><small>Confirmá que lo leíste</small></span><span class=\"ds-ir\">›</span></a><div class=\"ds-noti\"><span class=\"ds-chip ds-verde\">♥</span><span><b>Día del Trabajador de la Salud</b><small>Un saludo a todo el equipo.</small></span></div></div></section>",
+      "css": ".ds-hoy{font-family:'Instrument Sans Variable',ui-sans-serif,system-ui,sans-serif;width:300px;overflow:hidden;border:1px solid #ececf0;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgb(31 36 48/.04),0 4px 16px rgb(31 36 48/.06);color:#262a33}.ds-fila{display:flex;align-items:center;gap:10px;padding:16px;border-bottom:1px solid #ececf0}.ds-ic{width:32px;font-size:24px;color:#a01745;text-align:center}.ds-num{font-size:40px;font-weight:700;line-height:1;letter-spacing:-.03em;color:#a01745}.ds-hoy b{display:block;font-size:15px;font-weight:650;color:#1f2430}.ds-hoy small{display:block;margin-top:2px;font-size:13px;color:#5f6470}.ds-ult{padding:14px 6px 8px}.ds-ucab{display:flex;justify-content:space-between;align-items:center;padding:0 6px 4px}.ds-ucab a{font-size:13.5px;font-weight:600;color:#a01745}.ds-noti{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:12px;text-decoration:none}.ds-destacada{background:#fdf2f6}.ds-destacada small{font-weight:600;color:#a01745}.ds-chip{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%}.ds-rosa{background:#fbe4ee;color:#a01745}.ds-verde{background:#eaf5dc;color:#3a7310}.ds-ir{margin-left:auto;color:#a01745;font-size:20px}"
+    },
+    {
+      "name": "Chat",
+      "kind": "custom",
+      "refersTo": "chat",
+      "description": "Conversación de Consultas y de cada tarea: burbujas propias en oscuro a la derecha y ajenas en blanco con borde a la izquierda, separador de día, \"Visto\" debajo del último mensaje propio y caja de escritura fija abajo.",
+      "html": "<div class=\"ds-chat\"><p class=\"ds-dia\"><span>Hoy</span></p><div class=\"ds-msg ds-ajeno\"><p class=\"ds-quien\">Administración</p><p>¿Pudiste revisar el trámite?</p><p class=\"ds-hora\">10:42</p></div><div class=\"ds-msg ds-propio\"><p>Sí, ya está cargado.</p><p class=\"ds-hora\">10:45</p></div><p class=\"ds-visto\">Visto</p><div class=\"ds-caja\">Escribí tu mensaje</div></div>",
+      "css": ".ds-chat{font-family:'Instrument Sans Variable',ui-sans-serif,system-ui,sans-serif;display:flex;flex-direction:column;max-width:420px;border:1px solid #dcdde3;border-radius:16px;background:#fff;padding:16px;gap:4px}.ds-dia{margin:0 0 8px;text-align:center}.ds-dia span{display:inline-block;background:#f0f0f3;color:#5f6470;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600}.ds-msg{max-width:80%;padding:10px 16px;border-radius:12px;font-size:15px;line-height:1.5}.ds-msg p{margin:0}.ds-ajeno{align-self:flex-start;border:1px solid #dcdde3;background:#fff;color:#1f2430;border-bottom-left-radius:2px}.ds-propio{align-self:flex-end;background:#1f2430;color:#fff;border-bottom-right-radius:2px}.ds-quien{font-size:14px;font-weight:600;margin-bottom:4px!important}.ds-hora{font-size:12px;margin-top:4px!important;color:#5f6470}.ds-propio .ds-hora{color:#c9ccd6}.ds-visto{margin:0;align-self:flex-end;font-size:12px;font-weight:600;color:#5f6470}.ds-caja{margin-top:8px;border:1px solid #dcdde3;border-radius:8px;padding:10px 12px;color:#5f6470;font-size:15px}"
+    },
+    {
+      "name": "Dos paneles",
+      "kind": "custom",
+      "refersTo": "split-view",
+      "description": "Mensajería de Consultas: lista de conversaciones a la izquierda y chat a la derecha desde 1200 px; debajo, una sola columna con \"Volver\". Lo no leído lleva un punto bordó más el texto \"Mensaje nuevo\" (nunca solo color).",
+      "html": "<div class=\"ds-paneles\"><div class=\"ds-lista\"><p class=\"ds-item\"><strong>Trámite de recibo</strong><span>Sí, ya está cargado.</span></p><p class=\"ds-item ds-nuevo\"><strong><i></i>Consulta de plazo</strong><span>Mensaje nuevo</span></p></div><div class=\"ds-detalle\">Elegí una consulta</div></div>",
+      "css": ".ds-paneles{font-family:'Instrument Sans Variable',ui-sans-serif,system-ui,sans-serif;display:grid;grid-template-columns:260px 1fr;max-width:640px;border:1px solid #ececf0;border-radius:16px;background:#fff;overflow:hidden}.ds-lista{border-right:1px solid #ececf0}.ds-item{margin:0;padding:12px 16px;border-bottom:1px solid #ececf0;display:grid;gap:2px;font-size:14px;color:#1f2430}.ds-item span{color:#5f6470;font-size:13px}.ds-nuevo span{color:#a01745;font-weight:600}.ds-nuevo i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#a01745;margin-right:6px}.ds-detalle{display:grid;place-items:center;min-height:140px;color:#5f6470;font-size:14px;background:#f8f8fa}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El SaaS amable",
+    "overview": "El portal es una herramienta de trabajo con cara de producto moderno: claro, ordenado y amable. Un menú blanco a la izquierda, una mesa con tarjetas de sombra suave en el centro y un hero con saludo que recibe a quien entra. Lo usan unas cinco personas todos los días, así que cada decisión se mide por cuánto ayuda a terminar una tarea rápido y sin dudar; la calidez está en el saludo, los rosas y verdes suaves y las esquinas redondeadas, no en el adorno.\n\nLa marca es Pensando Salud y su logo oficial (cruz bordó y verde): la acción es bordó, el verde ubica y adorna, y el oscuro ordena títulos y texto fuerte.",
+    "keyCharacteristics": [
+      "Mobile first: una columna con menú en cajón; menú fijo desde 900 px y columna del día desde 1200 px.",
+      "Tarjetas redondeadas con borde muy suave y sombra suave; lo que flota, con sombra más marcada.",
+      "Bordó para actuar, verde para ubicar y adornar, oscuro para titular.",
+      "Una sola familia tipográfica (Instrument Sans) con números tabulares.",
+      "Movimiento corto, de salida fuerte, y con versión para \"movimiento reducido\"."
+    ],
+    "rules": [
+      {
+        "name": "The Bordó Actúa Rule",
+        "body": "La acción principal es bordó, una por pantalla. El verde de relleno solo aparece como botón de acento si hace falta una segunda señal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Texto Legible Rule",
+        "body": "Texto de color sobre blanco, papel o tintes va en bordó (7,77:1 sobre blanco) o en verde-texto (5,24:1 sobre blanco). El verde de relleno y el verde claro nunca son color de texto.",
+        "section": "colors"
+      },
+      {
+        "name": "The Foco Visible Rule",
+        "body": "Foco: contorno de 3 px en bordó, separado 2 px (7,77:1 contra blanco; mínimo 3:1).",
+        "section": "colors"
+      },
+      {
+        "name": "The Un Solo h1 Rule",
+        "body": "El <h1> de cada pantalla es el del encabezado del marco. En la pantalla va <h2 class=\"titulo\"> y los subtítulos desde <h3>, sin saltar niveles.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sin Rótulo Rule",
+        "body": "Nada de etiquetas en mayúsculas arriba de un título. Única excepción: el saludo del hero (\"BUEN DÍA,\") arriba del nombre grande.",
+        "section": "typography"
+      },
+      {
+        "name": "The Borde Fino y Sombra Suave Rule",
+        "body": "Una tarjeta lleva borde fino (linea-suave) y sombra suave. Nunca borde fuerte con sombra fuerte; la sombra marcada es solo para lo que flota.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do agregar una sección nueva solo en la lista de secciones del marco: de ahí salen el menú y el título del encabezado.",
+      "Do usar la curva de salida (`cubic-bezier(0.23, 1, 0.32, 1)`) para lo que entra o responde, y la del cajón (`cubic-bezier(0.32, 0.72, 0, 1)`) para lo que se desliza.",
+      "Do mantener las transiciones entre 150 y 280 ms, y el cambio de pantalla en 160 ms.",
+      "Do poner el hover dentro de `@media (hover: hover) and (pointer: fine)`.",
+      "Do dejar, con \"movimiento reducido\", solo fundidos de opacidad y color.",
+      "Do validar cada par texto/fondo nuevo: texto normal 4,5:1 o más; íconos y bordes de foco 3:1 o más.",
+      "Do usar el logo oficial de public/marca/ tal cual y siempre sobre fondo claro.",
+      "Do marcar como pantalla ancha solo las que tienen tablas anchas."
+    ],
+    "donts": [
+      "Don't parecer un sitio de marketing: sin fotos, personas ni frases de venta. Ninguna ilustración: el hero solo lleva formas de color.",
+      "Don't parecer un sistema viejo de obra social: sin tablas grises apretadas ni letras chiquitas.",
+      "Don't parecer una app de juegos: sin colores saturados por todos lados.",
+      "Don't usar `transition: all`, `ease-in` ni animaciones desde `scale(0)`.",
+      "Don't combinar borde fuerte con sombra fuerte.",
+      "Don't usar barras de color a un costado de avisos, tarjetas o listas; la única es la de 3 px del ítem activo del menú.",
+      "Don't escribir texto con el verde de relleno (3,29:1 sobre blanco); usar verde-texto, o bordó para texto de color.",
+      "Don't redibujar, recolorear ni poner el logo sobre fondos oscuros u ocupados.",
+      "Don't poner etiquetas en mayúsculas arriba de los títulos, salvo el saludo del hero.",
+      "Don't agregar navegación inferior en el celular."
+    ]
+  }
+}

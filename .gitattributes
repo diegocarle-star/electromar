@@ -1,0 +1,3 @@
+# Librerías de terceros servidas tal cual: Git no les toca los finales de línea
+# (tienen que quedar idénticas byte a byte a las oficiales).
+public/vendor/** -text

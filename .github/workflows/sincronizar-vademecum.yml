@@ -1,0 +1,45 @@
+name: Sincronizar Vademecum Alfa Beta
+
+on:
+  schedule:
+    # Lunes a sábado: 09:30 UTC (06:30 AR) y 16:30 UTC (13:30 AR)
+    - cron: "30 9,16 * * 1-6"
+  workflow_dispatch:
+    inputs:
+      forzar_mensual:
+        description: "Forzar descarga y carga del catálogo mensual completo (~54.000 presentaciones)"
+        required: false
+        type: boolean
+        default: false
+      forzar:
+        description: "Reaplicar la última actualización diaria aunque ya esté cargada"
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: sincronizar-vademecum
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sincronizar catálogo Alfa Beta (mensual + diario)
+        env:
+          ALFABETA_USUARIO: ${{ secrets.ALFABETA_USUARIO }}
+          ALFABETA_CLAVE: ${{ secrets.ALFABETA_CLAVE }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          FORZAR_MENSUAL: ${{ github.event.inputs.forzar_mensual || 'false' }}
+          FORZAR: ${{ github.event.inputs.forzar || 'false' }}
+        run: node --experimental-strip-types scripts/sincronizar-vademecum.mjs

@@ -1,0 +1,2685 @@
+{
+ "descripcion": "Pares inventados de texto de un ítem contra un medicamento del formulario autorizado (200+ casos). Los comparten pruebas/permisos/probar.mjs (la función de la base) y pruebas/coberturas/control-droga.prueba.ts. esperado: autorizada | otra_presentacion | a_revisar | no_esta.",
+ "casos": [
+  {
+   "id": "escritura-1",
+   "grupo": "escritura",
+   "texto": "LOSARTAN 50 MG X 30 COMP",
+   "nombre": "Losartan",
+   "presentacion": "50 mg x 30 comp.",
+   "esperado": "autorizada",
+   "nota": "mayúsculas, concentración y presentación en el mismo texto"
+  },
+  {
+   "id": "escritura-2",
+   "grupo": "escritura",
+   "texto": "losartán 50mg",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "autorizada",
+   "nota": "tilde y sin espacio entre número y unidad"
+  },
+  {
+   "id": "escritura-3",
+   "grupo": "escritura",
+   "texto": "  Losartan   50   mg  ",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "autorizada",
+   "nota": "espacios de más"
+  },
+  {
+   "id": "escritura-4",
+   "grupo": "escritura",
+   "texto": "Losartan\t50 mg",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "autorizada",
+   "nota": "tabulación"
+  },
+  {
+   "id": "escritura-5",
+   "grupo": "escritura",
+   "texto": "LOSARTÁN POTÁSICO 50 MG",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "autorizada",
+   "nota": "sal conocida (potásico) en la lista cerrada"
+  },
+  {
+   "id": "escritura-6",
+   "grupo": "escritura",
+   "texto": "Losartan",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "autorizada",
+   "nota": "el ítem no dice concentración: nada contradice"
+  },
+  {
+   "id": "escritura-7",
+   "grupo": "escritura",
+   "texto": "Losartan 50 mg",
+   "nombre": "Losartan",
+   "presentacion": "comprimidos",
+   "esperado": "a_revisar",
+   "nota": "el ítem escribe 50 mg y el formulario no dice concentración: no está respaldado"
+  },
+  {
+   "id": "escritura-8",
+   "grupo": "escritura",
+   "texto": "Losartan 50 mg x 60 comp",
+   "nombre": "Losartan",
+   "presentacion": "50 mg x 30 comp.",
+   "esperado": "autorizada",
+   "nota": "otra cantidad por caja no es otra presentación"
+  },
+  {
+   "id": "escritura-9",
+   "grupo": "escritura",
+   "texto": "Losartan (Cozaar) 50 mg",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "a_revisar",
+   "nota": "paréntesis con marca no presente en el formulario -> a_revisar"
+  },
+  {
+   "id": "escritura-10",
+   "grupo": "escritura",
+   "texto": "Losartan 50 mg (Cozaar)",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "a_revisar",
+   "nota": "paréntesis con marca al final -> a_revisar"
+  },
+  {
+   "id": "escritura-11",
+   "grupo": "escritura",
+   "texto": "LOSARTAN (COZAAR)",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "a_revisar",
+   "nota": "paréntesis con marca sin dosis -> a_revisar"
+  },
+  {
+   "id": "escritura-12",
+   "grupo": "escritura",
+   "texto": "Losartan (50 mg)",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "autorizada",
+   "nota": "la concentración entre paréntesis cuenta"
+  },
+  {
+   "id": "escritura-13",
+   "grupo": "escritura",
+   "texto": "Losartan (100 mg)",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "otra_presentacion",
+   "nota": "la concentración entre paréntesis cuenta"
+  },
+  {
+   "id": "escritura-14",
+   "grupo": "escritura",
+   "texto": "Cozaar 50 mg",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "no_esta",
+   "nota": "solo la marca: no se sabe"
+  },
+  {
+   "id": "escritura-15",
+   "grupo": "escritura",
+   "texto": "ÁCIDO FÓLICO 5 MG",
+   "nombre": "Acido folico",
+   "presentacion": "5 mg",
+   "esperado": "autorizada",
+   "nota": "tildes en mayúsculas"
+  },
+  {
+   "id": "escritura-16",
+   "grupo": "escritura",
+   "texto": "Acido folico 5 mg comprimidos",
+   "nombre": "ÁCIDO FÓLICO",
+   "presentacion": "5 mg",
+   "esperado": "autorizada",
+   "nota": "tildes del lado del formulario"
+  },
+  {
+   "id": "escritura-17",
+   "grupo": "escritura",
+   "texto": "Enalapril 10 mg x 30 comp.",
+   "nombre": "Enalapril",
+   "presentacion": "10 mg x 60 comp",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "escritura-18",
+   "grupo": "escritura",
+   "texto": "Enalapril 10mg",
+   "nombre": "enalapril",
+   "presentacion": "10 MG",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "escritura-19",
+   "grupo": "escritura",
+   "texto": "Levotiroxina 0,1 mg",
+   "nombre": "Levotiroxina",
+   "presentacion": "0.1 mg",
+   "esperado": "autorizada",
+   "nota": "coma o punto decimal"
+  },
+  {
+   "id": "escritura-20",
+   "grupo": "escritura",
+   "texto": "Levotiroxina 100 mcg",
+   "nombre": "Levotiroxina",
+   "presentacion": "100 ug",
+   "esperado": "autorizada",
+   "nota": "mcg y ug son lo mismo"
+  },
+  {
+   "id": "escritura-21",
+   "grupo": "escritura",
+   "texto": "Levotiroxina 100 mcg",
+   "nombre": "Levotiroxina",
+   "presentacion": "100 mcg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "escritura-22",
+   "grupo": "escritura",
+   "texto": "Levotiroxina 50 mcg",
+   "nombre": "Levotiroxina",
+   "presentacion": "100 mcg",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "escritura-23",
+   "grupo": "escritura",
+   "texto": "Metformina 500 mg comprimidos recubiertos",
+   "nombre": "Metformina",
+   "presentacion": "500 mg",
+   "esperado": "autorizada",
+   "nota": "palabras de presentación después de la dosis"
+  },
+  {
+   "id": "escritura-24",
+   "grupo": "escritura",
+   "texto": "Metformina 850 mg",
+   "nombre": "Metformina",
+   "presentacion": "500 mg",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "escritura-25",
+   "grupo": "escritura",
+   "texto": "Metformina 1 g",
+   "nombre": "Metformina",
+   "presentacion": "1000 mg",
+   "esperado": "autorizada",
+   "nota": "1 g = 1000 mg (unidades equivalentes)"
+  },
+  {
+   "id": "escritura-26",
+   "grupo": "escritura",
+   "texto": "Omeprazol 20",
+   "nombre": "Omeprazol",
+   "presentacion": "20 mg",
+   "esperado": "autorizada",
+   "nota": "dosis sin unidad"
+  },
+  {
+   "id": "escritura-27",
+   "grupo": "escritura",
+   "texto": "Atenolol 50 mg",
+   "nombre": "Atenolol",
+   "presentacion": "50 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "escritura-28",
+   "grupo": "escritura",
+   "texto": "Atenolol 25 mg",
+   "nombre": "Atenolol",
+   "presentacion": "50 mg",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "escritura-29",
+   "grupo": "escritura",
+   "texto": "Atorvastatina 20 mg",
+   "nombre": "Atorvastatina cálcica",
+   "presentacion": "20 mg",
+   "esperado": "autorizada",
+   "nota": "sal conocida (cálcica) en el formulario"
+  },
+  {
+   "id": "escritura-30",
+   "grupo": "escritura",
+   "texto": "Amlodipina 5 mg",
+   "nombre": "Amlodipino",
+   "presentacion": "5 mg",
+   "esperado": "no_esta",
+   "nota": "error de tipeo: no coincide"
+  },
+  {
+   "id": "escritura-31",
+   "grupo": "escritura",
+   "texto": "Atenolol 50 mg",
+   "nombre": "Atorvastatina",
+   "presentacion": "50 mg",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "escritura-32",
+   "grupo": "escritura",
+   "texto": "x 30 comp",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "no_esta",
+   "nota": "sin nombre"
+  },
+  {
+   "id": "escritura-33",
+   "grupo": "escritura",
+   "texto": "50 mg",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "no_esta",
+   "nota": "sin nombre"
+  },
+  {
+   "id": "escritura-34",
+   "grupo": "escritura",
+   "texto": "",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "no_esta",
+   "nota": "texto vacío"
+  },
+  {
+   "id": "escritura-35",
+   "grupo": "escritura",
+   "texto": "   ",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "no_esta",
+   "nota": "solo espacios"
+  },
+  {
+   "id": "escritura-36",
+   "grupo": "escritura",
+   "texto": "Losartan 50 mg",
+   "nombre": "",
+   "presentacion": "50 mg",
+   "esperado": "no_esta",
+   "nota": "formulario sin genérico"
+  },
+  {
+   "id": "escritura-37",
+   "grupo": "escritura",
+   "texto": "Vitamina B12 1000 mcg",
+   "nombre": "Vitamina B12",
+   "presentacion": "1000 mcg",
+   "esperado": "autorizada",
+   "nota": "el número pegado a una letra es parte del nombre"
+  },
+  {
+   "id": "escritura-38",
+   "grupo": "escritura",
+   "texto": "Omega 3 1000 mg",
+   "nombre": "Omega 3",
+   "presentacion": "1000 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "escritura-39",
+   "grupo": "escritura",
+   "texto": "Losartan 50 mg",
+   "nombre": "Losartan 50 mg",
+   "presentacion": "comprimidos",
+   "esperado": "autorizada",
+   "nota": "el formulario trae la dosis en el genérico"
+  },
+  {
+   "id": "parecidos-40",
+   "grupo": "parecidos",
+   "texto": "Insulina",
+   "nombre": "Insulina glargina",
+   "presentacion": "100 UI/ml",
+   "esperado": "no_esta",
+   "nota": "Insulina no es Insulina glargina"
+  },
+  {
+   "id": "parecidos-41",
+   "grupo": "parecidos",
+   "texto": "Insulina glargina",
+   "nombre": "Insulina",
+   "presentacion": "100 UI/ml",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "parecidos-42",
+   "grupo": "parecidos",
+   "texto": "Insulina NPH 100 UI/ml",
+   "nombre": "Insulina glargina",
+   "presentacion": "100 UI/ml",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "parecidos-43",
+   "grupo": "parecidos",
+   "texto": "Insulina glargina 100 UI/ml",
+   "nombre": "Insulina glargina",
+   "presentacion": "100 UI/ml",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "parecidos-44",
+   "grupo": "parecidos",
+   "texto": "INSULINA GLARGINA 100UI/ML X 3 ML LAPICERA",
+   "nombre": "Insulina glargina",
+   "presentacion": "100 UI/ml",
+   "esperado": "a_revisar",
+   "nota": "el ítem dice lapicera y el formulario no dice ninguna forma: no está respaldado"
+  },
+  {
+   "id": "parecidos-45",
+   "grupo": "parecidos",
+   "texto": "Insulina glargina 300 UI/ml",
+   "nombre": "Insulina glargina",
+   "presentacion": "100 UI/ml",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "parecidos-46",
+   "grupo": "parecidos",
+   "texto": "Insulina glargina 100 U/ml",
+   "nombre": "Insulina glargina",
+   "presentacion": "100 UI/ml",
+   "esperado": "autorizada",
+   "nota": "sin concentración reconocible en el ítem: nada contradice"
+  },
+  {
+   "id": "parecidos-47",
+   "grupo": "parecidos",
+   "texto": "Amoxicilina",
+   "nombre": "Amoxicilina + Acido clavulanico",
+   "presentacion": "875/125 mg",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "parecidos-48",
+   "grupo": "parecidos",
+   "texto": "Amoxicilina + Acido clavulanico 875/125 mg",
+   "nombre": "Amoxicilina",
+   "presentacion": "500 mg",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "parecidos-49",
+   "grupo": "parecidos",
+   "texto": "Ibuprofeno",
+   "nombre": "Ibuprofeno arginina",
+   "presentacion": "400 mg",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "parecidos-50",
+   "grupo": "parecidos",
+   "texto": "Levotiroxina sodica 100 mcg",
+   "nombre": "Levotiroxina",
+   "presentacion": "100 mcg",
+   "esperado": "autorizada",
+   "nota": "sal conocida (sódica) en la lista cerrada"
+  },
+  {
+   "id": "combinaciones-51",
+   "grupo": "combinaciones",
+   "texto": "Emtricitabina + Tenofovir 200/300 mg",
+   "nombre": "Tenofovir + Emtricitabina",
+   "presentacion": "200/300 mg",
+   "esperado": "autorizada",
+   "nota": "orden distinto"
+  },
+  {
+   "id": "combinaciones-52",
+   "grupo": "combinaciones",
+   "texto": "TENOFOVIR/EMTRICITABINA 300/200",
+   "nombre": "Emtricitabina + Tenofovir",
+   "presentacion": "300/200 mg",
+   "esperado": "autorizada",
+   "nota": "barra entre letras"
+  },
+  {
+   "id": "combinaciones-53",
+   "grupo": "combinaciones",
+   "texto": "Tenofovir + Emtricitabina",
+   "nombre": "Emtricitabina + Tenofovir",
+   "presentacion": "200/300 mg",
+   "esperado": "autorizada",
+   "nota": "sin concentración en el ítem"
+  },
+  {
+   "id": "combinaciones-54",
+   "grupo": "combinaciones",
+   "texto": "Emtricitabina+Tenofovir",
+   "nombre": "Tenofovir + Emtricitabina",
+   "presentacion": "200/300 mg",
+   "esperado": "autorizada",
+   "nota": "sin espacios"
+  },
+  {
+   "id": "combinaciones-55",
+   "grupo": "combinaciones",
+   "texto": "Emtricitabina + Tenofovir 200/245 mg",
+   "nombre": "Tenofovir + Emtricitabina",
+   "presentacion": "200/300 mg",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "combinaciones-56",
+   "grupo": "combinaciones",
+   "texto": "Tenofovir",
+   "nombre": "Tenofovir + Emtricitabina",
+   "presentacion": "200/300 mg",
+   "esperado": "no_esta",
+   "nota": "falta una droga del formulario"
+  },
+  {
+   "id": "combinaciones-57",
+   "grupo": "combinaciones",
+   "texto": "Tenofovir + Emtricitabina",
+   "nombre": "Tenofovir",
+   "presentacion": "300 mg",
+   "esperado": "no_esta",
+   "nota": "el ítem nombra una droga que el formulario no tiene"
+  },
+  {
+   "id": "combinaciones-58",
+   "grupo": "combinaciones",
+   "texto": "Metformina",
+   "nombre": "Metformina + Glimepirida",
+   "presentacion": "500/2 mg",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "combinaciones-59",
+   "grupo": "combinaciones",
+   "texto": "Metformina + Glimepirida",
+   "nombre": "Metformina",
+   "presentacion": "500 mg",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "combinaciones-60",
+   "grupo": "combinaciones",
+   "texto": "Metformina 850 mg + Glimepirida 2 mg",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "no_esta",
+   "nota": "un ítem con dos drogas no es una sola"
+  },
+  {
+   "id": "combinaciones-61",
+   "grupo": "combinaciones",
+   "texto": "Metformina 850 mg + Glimepirida 2 mg",
+   "nombre": "Metformina + Glimepirida",
+   "presentacion": "850 mg + 2 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "combinaciones-62",
+   "grupo": "combinaciones",
+   "texto": "Metformina + Glimepirida 500/2 mg",
+   "nombre": "Metformina + Glimepirida",
+   "presentacion": "850/2 mg",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "combinaciones-63",
+   "grupo": "combinaciones",
+   "texto": "Metformina + Sitagliptina",
+   "nombre": "Metformina + Glimepirida",
+   "presentacion": "500/2 mg",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "combinaciones-64",
+   "grupo": "combinaciones",
+   "texto": "Losartan + Hidroclorotiazida 50/12,5 mg",
+   "nombre": "Hidroclorotiazida + Losartan",
+   "presentacion": "50/12.5 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "combinaciones-65",
+   "grupo": "combinaciones",
+   "texto": "Losartan 50 mg / Hidroclorotiazida 12,5 mg",
+   "nombre": "Losartan + Hidroclorotiazida",
+   "presentacion": "50/12.5 mg",
+   "esperado": "autorizada",
+   "nota": "la barra con espacios separa las drogas"
+  },
+  {
+   "id": "combinaciones-66",
+   "grupo": "combinaciones",
+   "texto": "Losartan",
+   "nombre": "Losartan + Hidroclorotiazida",
+   "presentacion": "50/12.5 mg",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "combinaciones-67",
+   "grupo": "combinaciones",
+   "texto": "Insulina glargina 100 UI/ml",
+   "nombre": "Insulina glargina + Lixisenatida",
+   "presentacion": "100/33 UI/ml",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "combinaciones-68",
+   "grupo": "combinaciones",
+   "texto": "Metformina + Metformina",
+   "nombre": "Metformina",
+   "presentacion": "500 mg",
+   "esperado": "autorizada",
+   "nota": "una droga repetida es la misma droga"
+  },
+  {
+   "id": "dosis_sin_unidad-69",
+   "grupo": "dosis_sin_unidad",
+   "texto": "Atorvastatina 40",
+   "nombre": "Atorvastatina",
+   "presentacion": "20 mg",
+   "esperado": "otra_presentacion",
+   "nota": "dosis sin unidad distinta"
+  },
+  {
+   "id": "dosis_sin_unidad-70",
+   "grupo": "dosis_sin_unidad",
+   "texto": "Atorvastatina 20",
+   "nombre": "Atorvastatina",
+   "presentacion": "20 mg",
+   "esperado": "autorizada",
+   "nota": "dosis sin unidad coincide"
+  },
+  {
+   "id": "dosis_sin_unidad-71",
+   "grupo": "dosis_sin_unidad",
+   "texto": "Sertralina 100",
+   "nombre": "Sertralina",
+   "presentacion": "50 mg",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "dosis_sin_unidad-72",
+   "grupo": "dosis_sin_unidad",
+   "texto": "Sertralina 50",
+   "nombre": "Sertralina",
+   "presentacion": "50 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "dosis_sin_unidad-73",
+   "grupo": "dosis_sin_unidad",
+   "texto": "Levotiroxina 50",
+   "nombre": "Levotiroxina",
+   "presentacion": "100 mcg",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "dosis_sin_unidad-74",
+   "grupo": "dosis_sin_unidad",
+   "texto": "Levotiroxina 100",
+   "nombre": "Levotiroxina",
+   "presentacion": "100 mcg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "dosis_sin_unidad-75",
+   "grupo": "dosis_sin_unidad",
+   "texto": "Pantoprazol 20",
+   "nombre": "Pantoprazol",
+   "presentacion": "40 mg",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "dosis_sin_unidad-76",
+   "grupo": "dosis_sin_unidad",
+   "texto": "Pantoprazol 40",
+   "nombre": "Pantoprazol",
+   "presentacion": "40 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "dosis_sin_unidad-77",
+   "grupo": "dosis_sin_unidad",
+   "texto": "Ibuprofeno 600",
+   "nombre": "Ibuprofeno",
+   "presentacion": "400 mg",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "dosis_sin_unidad-78",
+   "grupo": "dosis_sin_unidad",
+   "texto": "Levetiracetam 1000",
+   "nombre": "Levetiracetam",
+   "presentacion": "500 mg",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "dosis_sin_unidad-79",
+   "grupo": "dosis_sin_unidad",
+   "texto": "Levetiracetam 500",
+   "nombre": "Levetiracetam",
+   "presentacion": "500 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "dosis_sin_unidad-80",
+   "grupo": "dosis_sin_unidad",
+   "texto": "Carvedilol 12.50",
+   "nombre": "Carvedilol",
+   "presentacion": "12,5 mg",
+   "esperado": "autorizada",
+   "nota": "ceros finales sin unidad"
+  },
+  {
+   "id": "dosis_sin_unidad-81",
+   "grupo": "dosis_sin_unidad",
+   "texto": "Carvedilol 25",
+   "nombre": "Carvedilol",
+   "presentacion": "12,5 mg",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "dosis_sin_unidad-82",
+   "grupo": "dosis_sin_unidad",
+   "texto": "Clonazepam .5",
+   "nombre": "Clonazepam",
+   "presentacion": "0,5 mg",
+   "esperado": "autorizada",
+   "nota": "decimal sin cero inicial ni unidad"
+  },
+  {
+   "id": "dosis_sin_unidad-83",
+   "grupo": "dosis_sin_unidad",
+   "texto": "Clonazepam 2",
+   "nombre": "Clonazepam",
+   "presentacion": "0,5 mg",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "dosis_sin_unidad-84",
+   "grupo": "dosis_sin_unidad",
+   "texto": "Metformina 1000",
+   "nombre": "Metformina",
+   "presentacion": "1 g",
+   "esperado": "autorizada",
+   "nota": "1000 equivale a 1 g"
+  },
+  {
+   "id": "dosis_sin_unidad-85",
+   "grupo": "dosis_sin_unidad",
+   "texto": "TENOFOVIR/EMTRICITABINA 245/200",
+   "nombre": "Emtricitabina + Tenofovir",
+   "presentacion": "300/200 mg",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "dosis_sin_unidad-86",
+   "grupo": "dosis_sin_unidad",
+   "texto": "Enalapril 10 x 30",
+   "nombre": "Enalapril",
+   "presentacion": "10 mg",
+   "esperado": "autorizada",
+   "nota": "cantidad x 30 no confunde la dosis"
+  },
+  {
+   "id": "dosis_sin_unidad-87",
+   "grupo": "dosis_sin_unidad",
+   "texto": "Atorvastatina 40 x 30 comp",
+   "nombre": "Atorvastatina",
+   "presentacion": "20 mg",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "dosis_sin_unidad-88",
+   "grupo": "dosis_sin_unidad",
+   "texto": "Losartan 50 mg 100",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "a_revisar",
+   "nota": "número suelto extra tras dosis explícita"
+  },
+  {
+   "id": "unidades-89",
+   "grupo": "unidades",
+   "texto": "Metformina 1000 mg",
+   "nombre": "Metformina",
+   "presentacion": "1 g",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "unidades-90",
+   "grupo": "unidades",
+   "texto": "Metformina 1g",
+   "nombre": "Metformina",
+   "presentacion": "1000 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "unidades-91",
+   "grupo": "unidades",
+   "texto": "Metformina 1 gr",
+   "nombre": "Metformina",
+   "presentacion": "1000 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "unidades-92",
+   "grupo": "unidades",
+   "texto": "Metformina 0,5 g",
+   "nombre": "Metformina",
+   "presentacion": "500 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "unidades-93",
+   "grupo": "unidades",
+   "texto": "Metformina 1 g",
+   "nombre": "Metformina",
+   "presentacion": "500 mg",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "unidades-94",
+   "grupo": "unidades",
+   "texto": "Levotiroxina 100 mcg",
+   "nombre": "Levotiroxina",
+   "presentacion": "0,1 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "unidades-95",
+   "grupo": "unidades",
+   "texto": "Levotiroxina 0.1 mg",
+   "nombre": "Levotiroxina",
+   "presentacion": "100 mcg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "unidades-96",
+   "grupo": "unidades",
+   "texto": "Levotiroxina 100 µg",
+   "nombre": "Levotiroxina",
+   "presentacion": "100 mcg",
+   "esperado": "autorizada",
+   "nota": "símbolo micro µg"
+  },
+  {
+   "id": "unidades-97",
+   "grupo": "unidades",
+   "texto": "Levotiroxina 100 μg",
+   "nombre": "Levotiroxina",
+   "presentacion": "0,1 mg",
+   "esperado": "autorizada",
+   "nota": "letra griega μg"
+  },
+  {
+   "id": "unidades-98",
+   "grupo": "unidades",
+   "texto": "Levotiroxina 100 mcgs",
+   "nombre": "Levotiroxina",
+   "presentacion": "100 mcg",
+   "esperado": "autorizada",
+   "nota": "plural mcgs"
+  },
+  {
+   "id": "unidades-99",
+   "grupo": "unidades",
+   "texto": "Levotiroxina 50 µg",
+   "nombre": "Levotiroxina",
+   "presentacion": "0,1 mg",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "unidades-100",
+   "grupo": "unidades",
+   "texto": "Atorvastatina 20 mgr",
+   "nombre": "Atorvastatina",
+   "presentacion": "20 mg",
+   "esperado": "autorizada",
+   "nota": "abreviatura mgr"
+  },
+  {
+   "id": "unidades-101",
+   "grupo": "unidades",
+   "texto": "Atorvastatina 40 mgr",
+   "nombre": "Atorvastatina",
+   "presentacion": "20 mg",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "unidades-102",
+   "grupo": "unidades",
+   "texto": "Atorvastatina 20 mgs",
+   "nombre": "Atorvastatina",
+   "presentacion": "20 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "unidades-103",
+   "grupo": "unidades",
+   "texto": "Clonazepam .5 mg",
+   "nombre": "Clonazepam",
+   "presentacion": "0,5 mg",
+   "esperado": "autorizada",
+   "nota": "punto decimal inicial"
+  },
+  {
+   "id": "unidades-104",
+   "grupo": "unidades",
+   "texto": "Clonazepam ,5 mg",
+   "nombre": "Clonazepam",
+   "presentacion": "0.5 mg",
+   "esperado": "autorizada",
+   "nota": "coma decimal inicial"
+  },
+  {
+   "id": "unidades-105",
+   "grupo": "unidades",
+   "texto": "Carvedilol 12.50 mg",
+   "nombre": "Carvedilol",
+   "presentacion": "12,5 mg",
+   "esperado": "autorizada",
+   "nota": "ceros finales"
+  },
+  {
+   "id": "unidades-106",
+   "grupo": "unidades",
+   "texto": "Carvedilol 6.250 mg",
+   "nombre": "Carvedilol",
+   "presentacion": "6,25 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "unidades-107",
+   "grupo": "unidades",
+   "texto": "Insulina glargina 100 u/ml",
+   "nombre": "Insulina glargina",
+   "presentacion": "300 UI/ml",
+   "esperado": "otra_presentacion",
+   "nota": "u/ml distinto de 300 UI/ml"
+  },
+  {
+   "id": "unidades-108",
+   "grupo": "unidades",
+   "texto": "Insulina glargina 300 u/ml",
+   "nombre": "Insulina glargina",
+   "presentacion": "300 UI/ml",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "unidades-109",
+   "grupo": "unidades",
+   "texto": "Insulina glargina U300",
+   "nombre": "Insulina glargina",
+   "presentacion": "300 UI/ml",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "unidades-110",
+   "grupo": "unidades",
+   "texto": "Insulina glargina U300",
+   "nombre": "Insulina glargina",
+   "presentacion": "100 UI/ml",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "unidades-111",
+   "grupo": "unidades",
+   "texto": "Insulina glargina U100",
+   "nombre": "Insulina glargina",
+   "presentacion": "100 UI/ml",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "dos_drogas-112",
+   "grupo": "dos_drogas",
+   "texto": "Enalapril 10 mg, Amlodipina 10 mg",
+   "nombre": "Enalapril",
+   "presentacion": "10 mg",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "dos_drogas-113",
+   "grupo": "dos_drogas",
+   "texto": "Enalapril 10 mg, Amlodipina 10 mg",
+   "nombre": "Amlodipina",
+   "presentacion": "10 mg",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "dos_drogas-114",
+   "grupo": "dos_drogas",
+   "texto": "Enalapril 10 mg, Amlodipina 10 mg",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "dos_drogas-115",
+   "grupo": "dos_drogas",
+   "texto": "Losartan 50 mg x 30 y atenolol 50 mg x 30",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "dos_drogas-116",
+   "grupo": "dos_drogas",
+   "texto": "Losartan 50 mg x 30 y atenolol 50 mg x 30",
+   "nombre": "Atenolol",
+   "presentacion": "50 mg",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "dos_drogas-117",
+   "grupo": "dos_drogas",
+   "texto": "Losartan 50 mg x 30 y atenolol 50 mg x 30",
+   "nombre": "Metformina",
+   "presentacion": "500 mg",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "dos_drogas-118",
+   "grupo": "dos_drogas",
+   "texto": "Enalapril 10 mg e Ibuprofeno",
+   "nombre": "Enalapril",
+   "presentacion": "10 mg",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "dos_drogas-119",
+   "grupo": "dos_drogas",
+   "texto": "Enalapril 10 mg e Ibuprofeno",
+   "nombre": "Ibuprofeno",
+   "presentacion": "400 mg",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "dos_drogas-120",
+   "grupo": "dos_drogas",
+   "texto": "Amlodipina 5, enalapril 10",
+   "nombre": "Amlodipina",
+   "presentacion": "5 mg",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "dos_drogas-121",
+   "grupo": "dos_drogas",
+   "texto": "Amlodipina 5, enalapril 10",
+   "nombre": "Enalapril",
+   "presentacion": "10 mg",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "dos_drogas-122",
+   "grupo": "dos_drogas",
+   "texto": "Amlodipina 5, enalapril 10",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "dos_drogas-123",
+   "grupo": "dos_drogas",
+   "texto": "Metformina 850 NO AUTORIZAR",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "a_revisar",
+   "nota": "advertencia escrita tras la dosis"
+  },
+  {
+   "id": "dos_drogas-124",
+   "grupo": "dos_drogas",
+   "texto": "Enalapril 10 mg; Losartan 50 mg",
+   "nombre": "Enalapril",
+   "presentacion": "10 mg",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "dos_drogas-125",
+   "grupo": "dos_drogas",
+   "texto": "Enalapril 10 mg // Losartan 50 mg",
+   "nombre": "Enalapril",
+   "presentacion": "10 mg",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "dos_drogas-126",
+   "grupo": "dos_drogas",
+   "texto": "Losartan 50 mg urgente",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "a_revisar",
+   "nota": "palabra desconocida sobrante"
+  },
+  {
+   "id": "dos_drogas-127",
+   "grupo": "dos_drogas",
+   "texto": "Metformina 850 mg revisar auditoria",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "dos_drogas-128",
+   "grupo": "dos_drogas",
+   "texto": "Losartan 50 mg?",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "a_revisar",
+   "nota": "signo de duda"
+  },
+  {
+   "id": "dos_drogas-129",
+   "grupo": "dos_drogas",
+   "texto": "Losartan 50 mg, Losartan 100 mg",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "a_revisar",
+   "nota": "repetida con dos dosis"
+  },
+  {
+   "id": "dos_drogas-130",
+   "grupo": "dos_drogas",
+   "texto": "Losartan 50 mg, comprimidos recubiertos",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "autorizada",
+   "nota": "coma antes de presentación conocida"
+  },
+  {
+   "id": "dos_drogas-131",
+   "grupo": "dos_drogas",
+   "texto": "Metformina 850 mg - suspender",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "parentesis-132",
+   "grupo": "parentesis",
+   "texto": "Metformina (Glucophage)",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "parentesis-133",
+   "grupo": "parentesis",
+   "texto": "Metformina (Glucophage) 850 mg",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "parentesis-134",
+   "grupo": "parentesis",
+   "texto": "Insulina (glargina)",
+   "nombre": "Insulina",
+   "presentacion": "100 UI/ml",
+   "esperado": "a_revisar",
+   "nota": "paréntesis cambia el tipo"
+  },
+  {
+   "id": "parentesis-135",
+   "grupo": "parentesis",
+   "texto": "Glucophage (metformina) 850",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "a_revisar",
+   "nota": "genérico dentro del paréntesis"
+  },
+  {
+   "id": "parentesis-136",
+   "grupo": "parentesis",
+   "texto": "Glucophage (metformina) 500 mg",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "parentesis-137",
+   "grupo": "parentesis",
+   "texto": "Glucophage (metformina) 850",
+   "nombre": "Atenolol",
+   "presentacion": "50 mg",
+   "esperado": "no_esta",
+   "nota": "ni afuera ni adentro coincide"
+  },
+  {
+   "id": "parentesis-138",
+   "grupo": "parentesis",
+   "texto": "Cozaar (losartan) 50 mg",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "parentesis-139",
+   "grupo": "parentesis",
+   "texto": "Losartan (50 mg x 30 comp.)",
+   "nombre": "Losartan",
+   "presentacion": "50 mg x 30 comp.",
+   "esperado": "autorizada",
+   "nota": "formato del selector del vademécum"
+  },
+  {
+   "id": "parentesis-140",
+   "grupo": "parentesis",
+   "texto": "Losartan (comprimidos recubiertos) 50 mg",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "autorizada",
+   "nota": "solo presentación conocida en paréntesis"
+  },
+  {
+   "id": "parentesis-141",
+   "grupo": "parentesis",
+   "texto": "Losartan (x 30 comp.) 50 mg",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "parentesis-142",
+   "grupo": "parentesis",
+   "texto": "Losartan (Cozaar) 50 mg",
+   "nombre": "Losartan (Cozaar)",
+   "presentacion": "50 mg",
+   "esperado": "autorizada",
+   "nota": "el paréntesis figura igual en el formulario"
+  },
+  {
+   "id": "parentesis-143",
+   "grupo": "parentesis",
+   "texto": "Losartan (Cozaar",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "a_revisar",
+   "nota": "paréntesis sin cerrar"
+  },
+  {
+   "id": "parentesis-144",
+   "grupo": "parentesis",
+   "texto": "Enalapril 10mg (Renitec)",
+   "nombre": "Enalapril",
+   "presentacion": "10 mg",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "parentesis-145",
+   "grupo": "parentesis",
+   "texto": "Insulina glargina (Lantus) 100 UI/ml",
+   "nombre": "Insulina glargina",
+   "presentacion": "100 UI/ml",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "parentesis-146",
+   "grupo": "parentesis",
+   "texto": "Metformina (850 mg)",
+   "nombre": "Metformina",
+   "presentacion": "500 mg",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "parentesis-147",
+   "grupo": "parentesis",
+   "texto": "Losartan (50 mg) (x 30 comp)",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "parentesis-148",
+   "grupo": "parentesis",
+   "texto": "Losartan (50 mg) (marca)",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "parentesis-149",
+   "grupo": "parentesis",
+   "texto": "Cozaar (losartan + hidroclorotiazida) 50/12.5",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "no_esta",
+   "nota": "adentro hay una combinación distinta"
+  },
+  {
+   "id": "sales_posologia-150",
+   "grupo": "sales_posologia",
+   "texto": "Metformina clorhidrato 850 mg",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "sales_posologia-151",
+   "grupo": "sales_posologia",
+   "texto": "Clorhidrato de metformina 850 mg",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "sales_posologia-152",
+   "grupo": "sales_posologia",
+   "texto": "Metformina HCl 850 mg",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "sales_posologia-153",
+   "grupo": "sales_posologia",
+   "texto": "Enoxaparina sodica 40 mg",
+   "nombre": "Enoxaparina",
+   "presentacion": "40 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "sales_posologia-154",
+   "grupo": "sales_posologia",
+   "texto": "Enoxaparina sódica 40 mg",
+   "nombre": "Enoxaparina",
+   "presentacion": "40 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "sales_posologia-155",
+   "grupo": "sales_posologia",
+   "texto": "Amlodipina besilato 5 mg",
+   "nombre": "Amlodipina",
+   "presentacion": "5 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "sales_posologia-156",
+   "grupo": "sales_posologia",
+   "texto": "Enalapril maleato 10 mg",
+   "nombre": "Enalapril",
+   "presentacion": "10 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "sales_posologia-157",
+   "grupo": "sales_posologia",
+   "texto": "Salbutamol sulfato 100 mcg",
+   "nombre": "Salbutamol",
+   "presentacion": "100 mcg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "sales_posologia-158",
+   "grupo": "sales_posologia",
+   "texto": "Montelukast sódico 10 mg",
+   "nombre": "Montelukast",
+   "presentacion": "10 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "sales_posologia-159",
+   "grupo": "sales_posologia",
+   "texto": "Metformina850",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "autorizada",
+   "nota": "dosis pegada al nombre"
+  },
+  {
+   "id": "sales_posologia-160",
+   "grupo": "sales_posologia",
+   "texto": "Metformina-850",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "autorizada",
+   "nota": "dosis con guion"
+  },
+  {
+   "id": "sales_posologia-161",
+   "grupo": "sales_posologia",
+   "texto": "Metformina850mg",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "sales_posologia-162",
+   "grupo": "sales_posologia",
+   "texto": "Metformina500",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "sales_posologia-163",
+   "grupo": "sales_posologia",
+   "texto": "Losartan-50 mg",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "sales_posologia-164",
+   "grupo": "sales_posologia",
+   "texto": "Metformina cada 12 hs",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "autorizada",
+   "nota": "posología conocida"
+  },
+  {
+   "id": "sales_posologia-165",
+   "grupo": "sales_posologia",
+   "texto": "Metformina 850 mg cada 12 hs",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "sales_posologia-166",
+   "grupo": "sales_posologia",
+   "texto": "Metformina por 3 meses",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "sales_posologia-167",
+   "grupo": "sales_posologia",
+   "texto": "Losartan 50 mg por 6 meses",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "sales_posologia-168",
+   "grupo": "sales_posologia",
+   "texto": "Losartan 50 mg 1 vez al dia",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "sales_posologia-169",
+   "grupo": "sales_posologia",
+   "texto": "Adalimumab biosimilar 40 mg",
+   "nombre": "Adalimumab",
+   "presentacion": "40 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "sales_posologia-170",
+   "grupo": "sales_posologia",
+   "texto": "Trastuzumab sc 600 mg",
+   "nombre": "Trastuzumab",
+   "presentacion": "600 mg",
+   "esperado": "a_revisar",
+   "nota": "el ítem dice vía subcutánea y el formulario no dice ninguna forma ni vía: no está respaldado"
+  },
+  {
+   "id": "sales_posologia-171",
+   "grupo": "sales_posologia",
+   "texto": "Insulina glargina Lantus",
+   "nombre": "Insulina glargina",
+   "presentacion": "100 UI/ml",
+   "esperado": "a_revisar",
+   "nota": "genérico seguido de marca"
+  },
+  {
+   "id": "sales_posologia-172",
+   "grupo": "sales_posologia",
+   "texto": "Insulina glargina Basaglar 100 UI/ml",
+   "nombre": "Insulina glargina",
+   "presentacion": "100 UI/ml",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "sales_posologia-173",
+   "grupo": "sales_posologia",
+   "texto": "Adalimumab Humira 40 mg",
+   "nombre": "Adalimumab",
+   "presentacion": "40 mg",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "sales_posologia-174",
+   "grupo": "sales_posologia",
+   "texto": "Metformina Glucophage 850 mg",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "formas-175",
+   "grupo": "formas",
+   "texto": "Amoxicilina 500 mg jarabe",
+   "nombre": "Amoxicilina",
+   "presentacion": "500 mg comprimidos",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "formas-176",
+   "grupo": "formas",
+   "texto": "Amoxicilina jarabe",
+   "nombre": "Amoxicilina",
+   "presentacion": "comprimidos",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "formas-177",
+   "grupo": "formas",
+   "texto": "Insulina glargina lapicera",
+   "nombre": "Insulina glargina",
+   "presentacion": "vial",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "formas-178",
+   "grupo": "formas",
+   "texto": "Insulina glargina 100 UI/ml vial",
+   "nombre": "Insulina glargina",
+   "presentacion": "100 UI/ml lapicera",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "formas-179",
+   "grupo": "formas",
+   "texto": "Insulina glargina 100 UI/ml pen",
+   "nombre": "Insulina glargina",
+   "presentacion": "100 UI/ml lapicera",
+   "esperado": "autorizada",
+   "nota": "pen y lapicera son la misma forma"
+  },
+  {
+   "id": "formas-180",
+   "grupo": "formas",
+   "texto": "Insulina glargina frasco ampolla",
+   "nombre": "Insulina glargina",
+   "presentacion": "vial",
+   "esperado": "autorizada",
+   "nota": "frasco ampolla es vial"
+  },
+  {
+   "id": "formas-181",
+   "grupo": "formas",
+   "texto": "Insulina glargina frasco ampolla",
+   "nombre": "Insulina glargina",
+   "presentacion": "lapicera",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "formas-182",
+   "grupo": "formas",
+   "texto": "Omeprazol 20 mg comprimidos",
+   "nombre": "Omeprazol",
+   "presentacion": "20 mg capsulas",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "formas-183",
+   "grupo": "formas",
+   "texto": "Trastuzumab 600 mg SC",
+   "nombre": "Trastuzumab",
+   "presentacion": "600 mg IV",
+   "esperado": "a_revisar",
+   "nota": "vía SC vs IV"
+  },
+  {
+   "id": "formas-184",
+   "grupo": "formas",
+   "texto": "Trastuzumab 600 mg SC",
+   "nombre": "Trastuzumab",
+   "presentacion": "600 mg subcutanea",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "formas-185",
+   "grupo": "formas",
+   "texto": "Betametasona crema",
+   "nombre": "Betametasona",
+   "presentacion": "comprimidos",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "formas-186",
+   "grupo": "formas",
+   "texto": "Diclofenac 75 mg ampollas",
+   "nombre": "Diclofenac",
+   "presentacion": "75 mg comprimidos",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "formas-187",
+   "grupo": "formas",
+   "texto": "Prednisona gotas",
+   "nombre": "Prednisona",
+   "presentacion": "comprimidos",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "formas-188",
+   "grupo": "formas",
+   "texto": "Fentanilo parche",
+   "nombre": "Fentanilo",
+   "presentacion": "ampollas",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "formas-189",
+   "grupo": "formas",
+   "texto": "Budesonida inhalador 200 mcg",
+   "nombre": "Budesonida",
+   "presentacion": "200 mcg comprimidos",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "formas-190",
+   "grupo": "formas",
+   "texto": "Losartan 50 mg comprimidos recubiertos",
+   "nombre": "Losartan",
+   "presentacion": "50 mg comp.",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "formas-191",
+   "grupo": "formas",
+   "texto": "Metformina 850 mg LP",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "a_revisar",
+   "nota": "el ítem dice LP (liberación prolongada) y el formulario no lo dice: no está respaldado"
+  },
+  {
+   "id": "formas-192",
+   "grupo": "formas",
+   "texto": "Enoxaparina 40 mg jeringa prellenada",
+   "nombre": "Enoxaparina",
+   "presentacion": "40 mg jeringas",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "insulinas_bio-193",
+   "grupo": "insulinas_bio",
+   "texto": "Insulina detemir 100 UI/ml",
+   "nombre": "Insulina glargina",
+   "presentacion": "100 UI/ml",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "insulinas_bio-194",
+   "grupo": "insulinas_bio",
+   "texto": "Insulina degludec 100 UI/ml",
+   "nombre": "Insulina glargina",
+   "presentacion": "100 UI/ml",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "insulinas_bio-195",
+   "grupo": "insulinas_bio",
+   "texto": "Insulina lispro 100 UI/ml",
+   "nombre": "Insulina aspart",
+   "presentacion": "100 UI/ml",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "insulinas_bio-196",
+   "grupo": "insulinas_bio",
+   "texto": "Insulina corriente 100 UI/ml",
+   "nombre": "Insulina NPH",
+   "presentacion": "100 UI/ml",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "insulinas_bio-197",
+   "grupo": "insulinas_bio",
+   "texto": "Insulina aspart 100 UI/ml",
+   "nombre": "Insulina",
+   "presentacion": "100 UI/ml",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "insulinas_bio-198",
+   "grupo": "insulinas_bio",
+   "texto": "Insulina",
+   "nombre": "Insulina detemir",
+   "presentacion": "100 UI/ml",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "insulinas_bio-199",
+   "grupo": "insulinas_bio",
+   "texto": "Insulina degludec 200 UI/ml",
+   "nombre": "Insulina degludec",
+   "presentacion": "100 UI/ml",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "insulinas_bio-200",
+   "grupo": "insulinas_bio",
+   "texto": "Insulina degludec 100 UI/ml lapicera",
+   "nombre": "Insulina degludec",
+   "presentacion": "100 UI/ml lapicera",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "insulinas_bio-201",
+   "grupo": "insulinas_bio",
+   "texto": "Rituximab 500 mg IV",
+   "nombre": "Rituximab",
+   "presentacion": "500 mg IV",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "insulinas_bio-202",
+   "grupo": "insulinas_bio",
+   "texto": "Rituximab 100 mg IV",
+   "nombre": "Rituximab",
+   "presentacion": "500 mg IV",
+   "esperado": "otra_presentacion"
+  },
+  {
+   "id": "insulinas_bio-203",
+   "grupo": "insulinas_bio",
+   "texto": "Rituximab 500 mg Mabthera",
+   "nombre": "Rituximab",
+   "presentacion": "500 mg",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "insulinas_bio-204",
+   "grupo": "insulinas_bio",
+   "texto": "Bevacizumab 400 mg biosimilar",
+   "nombre": "Bevacizumab",
+   "presentacion": "400 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "insulinas_bio-205",
+   "grupo": "insulinas_bio",
+   "texto": "Etanercept 50 mg jeringa prellenada",
+   "nombre": "Etanercept",
+   "presentacion": "50 mg",
+   "esperado": "a_revisar",
+   "nota": "el ítem dice jeringa prellenada y el formulario no dice ninguna forma: no está respaldado"
+  },
+  {
+   "id": "insulinas_bio-206",
+   "grupo": "insulinas_bio",
+   "texto": "Infliximab 100 mg",
+   "nombre": "Adalimumab",
+   "presentacion": "40 mg",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "insulinas_bio-207",
+   "grupo": "insulinas_bio",
+   "texto": "Dolutegravir + Lamivudina + Tenofovir",
+   "nombre": "Tenofovir + Lamivudina + Dolutegravir",
+   "presentacion": "50/300/300 mg",
+   "esperado": "autorizada",
+   "nota": "combinación triple en distinto orden"
+  },
+  {
+   "id": "insulinas_bio-208",
+   "grupo": "insulinas_bio",
+   "texto": "Dolutegravir + Lamivudina",
+   "nombre": "Dolutegravir + Lamivudina + Tenofovir",
+   "presentacion": "50/300/300 mg",
+   "esperado": "no_esta",
+   "nota": "falta una droga de la triple"
+  },
+  {
+   "id": "insumos_bordes-209",
+   "grupo": "insumos_bordes",
+   "texto": "Pañales talle XG x 30",
+   "nombre": "Pañales",
+   "presentacion": "Talle XG x 30",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "insumos_bordes-210",
+   "grupo": "insumos_bordes",
+   "texto": "Pañales talle XG",
+   "nombre": "Pañales",
+   "presentacion": "Talle G x 30",
+   "esperado": "a_revisar",
+   "nota": "talle distinto"
+  },
+  {
+   "id": "insumos_bordes-211",
+   "grupo": "insumos_bordes",
+   "texto": "Pañales talle M",
+   "nombre": "Pañales",
+   "presentacion": "Talle G",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "insumos_bordes-212",
+   "grupo": "insumos_bordes",
+   "texto": "Pañales adultos talle XG",
+   "nombre": "Pañales adultos",
+   "presentacion": "Talle XG",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "insumos_bordes-213",
+   "grupo": "insumos_bordes",
+   "texto": "Pañales adultos talle G",
+   "nombre": "Pañales adultos",
+   "presentacion": "Talle XG",
+   "esperado": "a_revisar"
+  },
+  {
+   "id": "insumos_bordes-214",
+   "grupo": "insumos_bordes",
+   "texto": "Tiras reactivas x 50",
+   "nombre": "Tiras reactivas",
+   "presentacion": "x 50",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "insumos_bordes-215",
+   "grupo": "insumos_bordes",
+   "texto": "Tiras reactivas x 100",
+   "nombre": "Tiras reactivas",
+   "presentacion": "x 50",
+   "esperado": "autorizada",
+   "nota": "otra cantidad por caja"
+  },
+  {
+   "id": "insumos_bordes-216",
+   "grupo": "insumos_bordes",
+   "texto": "Agujas para lapicera",
+   "nombre": "Tiras reactivas",
+   "presentacion": "x 50",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "insumos_bordes-217",
+   "grupo": "insumos_bordes",
+   "texto": "Budesonida/formoterol 160/4.5",
+   "nombre": "Budesonida + Formoterol",
+   "presentacion": "160/4.5 mcg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "insumos_bordes-218",
+   "grupo": "insumos_bordes",
+   "texto": "Budesonide/formoterol 160/4.5",
+   "nombre": "Budesonida + Formoterol",
+   "presentacion": "160/4.5 mcg",
+   "esperado": "no_esta",
+   "nota": "nombre en inglés distinto"
+  },
+  {
+   "id": "insumos_bordes-219",
+   "grupo": "insumos_bordes",
+   "texto": "Cloruro de potasio 600 mg",
+   "nombre": "Cloruro de sodio",
+   "presentacion": "600 mg",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "insumos_bordes-220",
+   "grupo": "insumos_bordes",
+   "texto": "Vitamina D3 100000 UI",
+   "nombre": "Vitamina B12",
+   "presentacion": "1000 mcg",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "insumos_bordes-221",
+   "grupo": "insumos_bordes",
+   "texto": "Vitamina D3 100000 UI",
+   "nombre": "Vitamina D3",
+   "presentacion": "100000 UI",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "insumos_bordes-222",
+   "grupo": "insumos_bordes",
+   "texto": "Omega 6 1000 mg",
+   "nombre": "Omega 3",
+   "presentacion": "1000 mg",
+   "esperado": "no_esta"
+  },
+  {
+   "id": "insumos_bordes-223",
+   "grupo": "insumos_bordes",
+   "texto": "Omega 3",
+   "nombre": "Omega 3",
+   "presentacion": "1000 mg",
+   "esperado": "autorizada"
+  },
+  {
+   "id": "insumos_bordes-224",
+   "grupo": "insumos_bordes",
+   "texto": "---",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "no_esta",
+   "nota": "solo puntuación"
+  },
+  {
+   "id": "insumos_bordes-225",
+   "grupo": "insumos_bordes",
+   "texto": "Losartan 50 mg comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos x 30",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "autorizada",
+   "nota": "texto largo válido (190+ chars)"
+  },
+  {
+   "id": "insumos_bordes-226",
+   "grupo": "insumos_bordes",
+   "texto": "Losartan 50 mg comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos REVISAR",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "a_revisar",
+   "nota": "texto largo con palabra desconocida al final"
+  },
+  {
+   "id": "insumos_bordes-227",
+   "grupo": "insumos_bordes",
+   "texto": "Losartan 50 mg comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos ",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "autorizada",
+   "nota": "texto larguísimo (500+ chars)"
+  },
+  {
+   "id": "insumos_bordes-228",
+   "grupo": "insumos_bordes",
+   "texto": "Atenolol 50 mg comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos comprimidos ",
+   "nombre": "Losartan",
+   "presentacion": "50 mg",
+   "esperado": "no_esta",
+   "nota": "texto larguísimo otra droga"
+  },
+  {
+   "id": "ajustes-229",
+   "grupo": "ajustes",
+   "texto": "Metformina 850",
+   "nombre": "Metformina",
+   "presentacion": "850 mg x 60 comprimidos",
+   "esperado": "autorizada",
+   "nota": "número suelto contra la concentración del formulario"
+  },
+  {
+   "id": "ajustes-230",
+   "grupo": "ajustes",
+   "texto": "Metoprolol 100 mg",
+   "nombre": "Metoprolol tartrato",
+   "presentacion": "100 mg",
+   "esperado": "autorizada",
+   "nota": "el ítem no dice la sal: callar no es contradecir"
+  },
+  {
+   "id": "ajustes-231",
+   "grupo": "ajustes",
+   "texto": "Clorhidrato de metformina 850 mg",
+   "nombre": "Metformina HCl",
+   "presentacion": "850 mg",
+   "esperado": "autorizada",
+   "nota": "clorhidrato y HCl son la misma sal"
+  },
+  {
+   "id": "ajustes-232",
+   "grupo": "ajustes",
+   "texto": "Metformina 850 mg frasco x 30 comprimidos",
+   "nombre": "Metformina",
+   "presentacion": "850 mg comprimidos",
+   "esperado": "autorizada",
+   "nota": "'frasco' se ignora si el mismo texto ya dice comprimidos"
+  },
+  {
+   "id": "ajustes-233",
+   "grupo": "ajustes",
+   "texto": "Metformina 850 XR",
+   "nombre": "Metformina",
+   "presentacion": "850 mg liberación prolongada",
+   "esperado": "autorizada",
+   "nota": "XR y liberación prolongada son la misma familia"
+  },
+  {
+   "id": "ajustes-234",
+   "grupo": "ajustes",
+   "texto": "Enoxaparina 40 mg",
+   "nombre": "Enoxaparina",
+   "presentacion": "40 mg jeringa prellenada",
+   "esperado": "autorizada",
+   "nota": "el ítem no dice forma: el formulario puede decir más"
+  },
+  {
+   "id": "ajustes-235",
+   "grupo": "ajustes",
+   "texto": "Enoxaparina 40 mg inyectable",
+   "nombre": "Enoxaparina",
+   "presentacion": "40 mg jeringa prellenada",
+   "esperado": "autorizada",
+   "nota": "inyectable es compatible con jeringa"
+  },
+  {
+   "id": "ajustes-236",
+   "grupo": "ajustes",
+   "texto": "Ketorolac 30 mg inyectable",
+   "nombre": "Ketorolac",
+   "presentacion": "30 mg ampolla",
+   "esperado": "autorizada",
+   "nota": "inyectable es compatible con ampolla"
+  },
+  {
+   "id": "ajustes-237",
+   "grupo": "ajustes",
+   "texto": "Ketorolac 30 mg iny.",
+   "nombre": "Ketorolac",
+   "presentacion": "30 mg ampolla",
+   "esperado": "autorizada",
+   "nota": "iny. con punto es inyectable"
+  },
+  {
+   "id": "ajustes-238",
+   "grupo": "ajustes",
+   "texto": "Ketorolac 30 mg im",
+   "nombre": "Ketorolac",
+   "presentacion": "30 mg ampolla",
+   "esperado": "autorizada",
+   "nota": "la vía im no contradice una ampolla"
+  },
+  {
+   "id": "ajustes-239",
+   "grupo": "ajustes",
+   "texto": "Tramadol 100 mg",
+   "nombre": "Tramadol",
+   "presentacion": "100 mg gotas",
+   "esperado": "autorizada",
+   "nota": "el ítem no dice forma: el formulario puede decir más"
+  },
+  {
+   "id": "ajustes-240",
+   "grupo": "ajustes",
+   "texto": "Amoxicilina 250 mg frasco",
+   "nombre": "Amoxicilina",
+   "presentacion": "250 mg jarabe",
+   "esperado": "autorizada",
+   "nota": "frasco solo es compatible con jarabe"
+  },
+  {
+   "id": "ajustes-241",
+   "grupo": "ajustes",
+   "texto": "Amoxicilina 250 mg fco.",
+   "nombre": "Amoxicilina",
+   "presentacion": "250 mg gotas",
+   "esperado": "autorizada",
+   "nota": "fco. con punto es frasco, compatible con gotas"
+  },
+  {
+   "id": "ajustes-242",
+   "grupo": "ajustes",
+   "texto": "Ceftriaxona 1 g f.a.",
+   "nombre": "Ceftriaxona",
+   "presentacion": "1 g vial",
+   "esperado": "autorizada",
+   "nota": "f.a. es frasco ampolla, o sea vial"
+  },
+  {
+   "id": "ajustes-243",
+   "grupo": "ajustes",
+   "texto": "Metformina 850 mg lib. prol.",
+   "nombre": "Metformina",
+   "presentacion": "850 mg XR",
+   "esperado": "autorizada",
+   "nota": "lib. prol. con puntos es liberación prolongada"
+  },
+  {
+   "id": "ajustes-244",
+   "grupo": "ajustes",
+   "texto": "Ibuprofeno 400 mg comp. rec.",
+   "nombre": "Ibuprofeno",
+   "presentacion": "400 mg comprimidos recubiertos",
+   "esperado": "autorizada",
+   "nota": "comp. rec. con puntos"
+  },
+  {
+   "id": "ajustes-245",
+   "grupo": "ajustes",
+   "texto": "Insulina glargina 100 UI/ml",
+   "nombre": "Insulina glargina",
+   "presentacion": "100 UI/ml lapicera",
+   "esperado": "autorizada",
+   "nota": "el ítem no dice forma"
+  },
+  {
+   "id": "ajustes-246",
+   "grupo": "ajustes",
+   "texto": "Pañales para adultos talle XL",
+   "nombre": "Pañales para adultos",
+   "presentacion": "talle XL",
+   "esperado": "autorizada",
+   "nota": "XL de talle no es liberación prolongada"
+  },
+  {
+   "id": "ajustes-247",
+   "grupo": "ajustes",
+   "texto": "Metformina clorhidrato 850 mg",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "autorizada",
+   "nota": "sal solo de un lado"
+  },
+  {
+   "id": "ajustes-248",
+   "grupo": "ajustes",
+   "texto": "Metformina 850 mg",
+   "nombre": "Metformina",
+   "presentacion": "850 mg comprimidos",
+   "esperado": "autorizada",
+   "nota": "comprimidos del formulario, el ítem no dice forma"
+  },
+  {
+   "id": "ajustes-249",
+   "grupo": "ajustes",
+   "texto": "Metformina 850 mg comprimidos",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "autorizada",
+   "nota": "comprimidos es lo común: el formulario callado no contradice"
+  },
+  {
+   "id": "ajustes-250",
+   "grupo": "ajustes",
+   "texto": "Metformina 850 mg",
+   "nombre": "Metformina HCl",
+   "presentacion": "850 mg",
+   "esperado": "autorizada",
+   "nota": "sal solo en el formulario"
+  },
+  {
+   "id": "ajustes-251",
+   "grupo": "ajustes",
+   "texto": "Metformina 850 XR",
+   "nombre": "Metformina",
+   "presentacion": "850 mg x 60 comprimidos",
+   "esperado": "a_revisar",
+   "nota": "XR escrito y formulario sin liberación prolongada"
+  },
+  {
+   "id": "ajustes-252",
+   "grupo": "ajustes",
+   "texto": "Metformina 850",
+   "nombre": "Metformina",
+   "presentacion": "850 mg XR x 60 comprimidos",
+   "esperado": "a_revisar",
+   "nota": "el formulario dice XR y el ítem no"
+  },
+  {
+   "id": "ajustes-253",
+   "grupo": "ajustes",
+   "texto": "Metformina 850 mg SR",
+   "nombre": "Metformina",
+   "presentacion": "850 mg XR",
+   "esperado": "autorizada",
+   "nota": "todas las siglas de liberación prolongada son la misma familia"
+  },
+  {
+   "id": "ajustes-254",
+   "grupo": "ajustes",
+   "texto": "Metformina XL 500 mg",
+   "nombre": "Metformina",
+   "presentacion": "500 mg",
+   "esperado": "a_revisar",
+   "nota": "XL con concentración es liberación prolongada"
+  },
+  {
+   "id": "ajustes-255",
+   "grupo": "ajustes",
+   "texto": "Omeprazol 20 mg gastrorresistente",
+   "nombre": "Omeprazol",
+   "presentacion": "20 mg",
+   "esperado": "a_revisar",
+   "nota": "gastrorresistente solo del ítem"
+  },
+  {
+   "id": "ajustes-256",
+   "grupo": "ajustes",
+   "texto": "Omeprazol 20 mg",
+   "nombre": "Omeprazol",
+   "presentacion": "20 mg gastrorresistente",
+   "esperado": "a_revisar",
+   "nota": "gastrorresistente solo del formulario"
+  },
+  {
+   "id": "ajustes-257",
+   "grupo": "ajustes",
+   "texto": "Omeprazol 20 mg entérico",
+   "nombre": "Omeprazol",
+   "presentacion": "20 mg gastrorresistente",
+   "esperado": "autorizada",
+   "nota": "entérico y gastrorresistente son lo mismo"
+  },
+  {
+   "id": "ajustes-258",
+   "grupo": "ajustes",
+   "texto": "Ibuprofeno 400 mg efervescente",
+   "nombre": "Ibuprofeno",
+   "presentacion": "400 mg",
+   "esperado": "a_revisar",
+   "nota": "efervescente solo del ítem"
+  },
+  {
+   "id": "ajustes-259",
+   "grupo": "ajustes",
+   "texto": "Ibuprofeno 400 mg masticable",
+   "nombre": "Ibuprofeno",
+   "presentacion": "400 mg comprimidos",
+   "esperado": "a_revisar",
+   "nota": "masticable solo del ítem"
+  },
+  {
+   "id": "ajustes-260",
+   "grupo": "ajustes",
+   "texto": "Ibuprofeno 400 mg dispersable",
+   "nombre": "Ibuprofeno",
+   "presentacion": "400 mg comprimidos",
+   "esperado": "a_revisar",
+   "nota": "dispersable solo del ítem"
+  },
+  {
+   "id": "ajustes-261",
+   "grupo": "ajustes",
+   "texto": "Tramadol 100 mg sublingual",
+   "nombre": "Tramadol",
+   "presentacion": "100 mg comprimidos",
+   "esperado": "a_revisar",
+   "nota": "sublingual solo del ítem"
+  },
+  {
+   "id": "ajustes-262",
+   "grupo": "ajustes",
+   "texto": "Tramadol 100 mg subling.",
+   "nombre": "Tramadol",
+   "presentacion": "100 mg",
+   "esperado": "a_revisar",
+   "nota": "subling. con punto es sublingual"
+  },
+  {
+   "id": "ajustes-263",
+   "grupo": "ajustes",
+   "texto": "Tramadol 100 mg SL",
+   "nombre": "Tramadol",
+   "presentacion": "100 mg sublingual",
+   "esperado": "autorizada",
+   "nota": "SL y sublingual son lo mismo"
+  },
+  {
+   "id": "ajustes-264",
+   "grupo": "ajustes",
+   "texto": "Tramadol 100 gotas",
+   "nombre": "Tramadol",
+   "presentacion": "100 mg",
+   "esperado": "a_revisar",
+   "nota": "gotas escrito y el formulario no dice forma"
+  },
+  {
+   "id": "ajustes-265",
+   "grupo": "ajustes",
+   "texto": "Tramadol 100 gotas",
+   "nombre": "Tramadol",
+   "presentacion": "100 mg comprimidos",
+   "esperado": "a_revisar",
+   "nota": "gotas contra comprimidos"
+  },
+  {
+   "id": "ajustes-266",
+   "grupo": "ajustes",
+   "texto": "Tramadol 100 mg gotas",
+   "nombre": "Tramadol",
+   "presentacion": "100 mg",
+   "esperado": "a_revisar",
+   "nota": "gotas escrito y el formulario no dice forma"
+  },
+  {
+   "id": "ajustes-267",
+   "grupo": "ajustes",
+   "texto": "Tramadol 100 mg inyectable",
+   "nombre": "Tramadol",
+   "presentacion": "100 mg comprimidos",
+   "esperado": "a_revisar",
+   "nota": "inyectable contra comprimidos"
+  },
+  {
+   "id": "ajustes-268",
+   "grupo": "ajustes",
+   "texto": "Tramadol 100 mg inyectable",
+   "nombre": "Tramadol",
+   "presentacion": "100 mg",
+   "esperado": "a_revisar",
+   "nota": "inyectable y el formulario no dice forma"
+  },
+  {
+   "id": "ajustes-269",
+   "grupo": "ajustes",
+   "texto": "Tramadol 50 mg iv",
+   "nombre": "Tramadol",
+   "presentacion": "50 mg comprimidos",
+   "esperado": "a_revisar",
+   "nota": "vía inyectable contra comprimidos"
+  },
+  {
+   "id": "ajustes-270",
+   "grupo": "ajustes",
+   "texto": "Tramadol 50 mg comprimidos",
+   "nombre": "Tramadol",
+   "presentacion": "50 mg im",
+   "esperado": "a_revisar",
+   "nota": "comprimidos contra vía inyectable"
+  },
+  {
+   "id": "ajustes-271",
+   "grupo": "ajustes",
+   "texto": "Ketorolac 30 mg sc",
+   "nombre": "Ketorolac",
+   "presentacion": "30 mg jarabe",
+   "esperado": "a_revisar",
+   "nota": "vía inyectable contra jarabe"
+  },
+  {
+   "id": "ajustes-272",
+   "grupo": "ajustes",
+   "texto": "Insulina glargina frasco",
+   "nombre": "Insulina glargina",
+   "presentacion": "100 UI/ml lapicera",
+   "esperado": "a_revisar",
+   "nota": "frasco contra lapicera"
+  },
+  {
+   "id": "ajustes-273",
+   "grupo": "ajustes",
+   "texto": "Insulina glargina 100 UI/ml frasco",
+   "nombre": "Insulina glargina",
+   "presentacion": "100 UI/ml cartucho",
+   "esperado": "a_revisar",
+   "nota": "frasco contra cartucho"
+  },
+  {
+   "id": "ajustes-274",
+   "grupo": "ajustes",
+   "texto": "Insulina glargina 100 UI/ml frasco",
+   "nombre": "Insulina glargina",
+   "presentacion": "100 UI/ml jeringa",
+   "esperado": "a_revisar",
+   "nota": "frasco contra jeringa"
+  },
+  {
+   "id": "ajustes-275",
+   "grupo": "ajustes",
+   "texto": "Insulina glargina 100 UI/ml f.a.",
+   "nombre": "Insulina glargina",
+   "presentacion": "100 UI/ml",
+   "esperado": "a_revisar",
+   "nota": "vial escrito y el formulario no dice forma"
+  },
+  {
+   "id": "ajustes-276",
+   "grupo": "ajustes",
+   "texto": "Insulina glargina 100 UI/ml lapicera",
+   "nombre": "Insulina glargina",
+   "presentacion": "100 UI/ml",
+   "esperado": "a_revisar",
+   "nota": "lapicera escrita y el formulario no dice forma"
+  },
+  {
+   "id": "ajustes-277",
+   "grupo": "ajustes",
+   "texto": "Ketorolac 30 mg ampolla",
+   "nombre": "Ketorolac",
+   "presentacion": "30 mg",
+   "esperado": "a_revisar",
+   "nota": "ampolla escrita y el formulario no dice forma"
+  },
+  {
+   "id": "ajustes-278",
+   "grupo": "ajustes",
+   "texto": "Fluticasona 50 mcg nasal",
+   "nombre": "Fluticasona",
+   "presentacion": "50 mcg",
+   "esperado": "a_revisar",
+   "nota": "nasal escrito y el formulario no dice forma"
+  },
+  {
+   "id": "ajustes-279",
+   "grupo": "ajustes",
+   "texto": "Timolol 0,5% oftálmico",
+   "nombre": "Timolol",
+   "presentacion": "0,5%",
+   "esperado": "a_revisar",
+   "nota": "oftálmico escrito y el formulario no dice forma"
+  },
+  {
+   "id": "ajustes-280",
+   "grupo": "ajustes",
+   "texto": "Lidocaína 2% tópico",
+   "nombre": "Lidocaína",
+   "presentacion": "2%",
+   "esperado": "a_revisar",
+   "nota": "tópico escrito y el formulario no dice forma"
+  },
+  {
+   "id": "ajustes-281",
+   "grupo": "ajustes",
+   "texto": "Paracetamol 100 mg solución",
+   "nombre": "Paracetamol",
+   "presentacion": "100 mg",
+   "esperado": "a_revisar",
+   "nota": "solución escrita y el formulario no dice forma"
+  },
+  {
+   "id": "ajustes-282",
+   "grupo": "ajustes",
+   "texto": "Paracetamol 100 mg solución",
+   "nombre": "Paracetamol",
+   "presentacion": "100 mg comprimidos",
+   "esperado": "a_revisar",
+   "nota": "solución contra comprimidos"
+  },
+  {
+   "id": "ajustes-283",
+   "grupo": "ajustes",
+   "texto": "Propofol 10 mg emulsión",
+   "nombre": "Propofol",
+   "presentacion": "10 mg",
+   "esperado": "a_revisar",
+   "nota": "emulsión escrita y el formulario no dice forma"
+  },
+  {
+   "id": "ajustes-284",
+   "grupo": "ajustes",
+   "texto": "Fluticasona 50 mcg nasal",
+   "nombre": "Fluticasona",
+   "presentacion": "50 mcg nasal",
+   "esperado": "autorizada",
+   "nota": "nasal de los dos lados"
+  },
+  {
+   "id": "ajustes-285",
+   "grupo": "ajustes",
+   "texto": "Amoxicilina 250 mg frasco",
+   "nombre": "Amoxicilina",
+   "presentacion": "250 mg",
+   "esperado": "a_revisar",
+   "nota": "frasco escrito y el formulario no dice forma"
+  },
+  {
+   "id": "ajustes-286",
+   "grupo": "ajustes",
+   "texto": "Metoprolol succinato 100 mg",
+   "nombre": "Metoprolol tartrato",
+   "presentacion": "100 mg",
+   "esperado": "a_revisar",
+   "nota": "dos sales distintas"
+  },
+  {
+   "id": "ajustes-287",
+   "grupo": "ajustes",
+   "texto": "Metoprolol tartrato 100 mg",
+   "nombre": "Metoprolol succinato",
+   "presentacion": "100 mg",
+   "esperado": "a_revisar",
+   "nota": "dos sales distintas, al revés"
+  },
+  {
+   "id": "ajustes-288",
+   "grupo": "ajustes",
+   "texto": "Metoprolol tartrato 100 mg",
+   "nombre": "Metoprolol tartrato",
+   "presentacion": "100 mg",
+   "esperado": "autorizada",
+   "nota": "la misma sal"
+  },
+  {
+   "id": "ajustes-289",
+   "grupo": "ajustes",
+   "texto": "Losartán sódico 50 mg",
+   "nombre": "Losartán sódica",
+   "presentacion": "50 mg",
+   "esperado": "autorizada",
+   "nota": "masculino y femenino son la misma sal"
+  },
+  {
+   "id": "ajustes-290",
+   "grupo": "ajustes",
+   "texto": "Losartán potásico 50 mg",
+   "nombre": "Losartán sódico",
+   "presentacion": "50 mg",
+   "esperado": "a_revisar",
+   "nota": "potásico contra sódico"
+  },
+  {
+   "id": "ajustes-291",
+   "grupo": "ajustes",
+   "texto": "Amlodipina besilato 5 mg",
+   "nombre": "Amlodipina maleato",
+   "presentacion": "5 mg",
+   "esperado": "a_revisar",
+   "nota": "besilato contra maleato"
+  },
+  {
+   "id": "ajustes-292",
+   "grupo": "ajustes",
+   "texto": "Metformina HCl 850 mg",
+   "nombre": "Metformina clorhidrato",
+   "presentacion": "850 mg",
+   "esperado": "autorizada",
+   "nota": "HCl y clorhidrato"
+  },
+  {
+   "id": "ajustes-293",
+   "grupo": "ajustes",
+   "texto": "Metformina monohidrato 850 mg",
+   "nombre": "Metformina anhidra",
+   "presentacion": "850 mg",
+   "esperado": "autorizada",
+   "nota": "los hidratos no cuentan como sal"
+  },
+  {
+   "id": "ajustes-294",
+   "grupo": "ajustes",
+   "texto": "Metformina 1000 mg",
+   "nombre": "Metformina",
+   "presentacion": "comprimidos",
+   "esperado": "a_revisar",
+   "nota": "concentración escrita y el formulario sin ninguna"
+  },
+  {
+   "id": "ajustes-295",
+   "grupo": "ajustes",
+   "texto": "Metformina 1000",
+   "nombre": "Metformina",
+   "presentacion": "comprimidos",
+   "esperado": "a_revisar",
+   "nota": "número suelto y el formulario sin concentración"
+  },
+  {
+   "id": "ajustes-296",
+   "grupo": "ajustes",
+   "texto": "Metformina 1000 mg",
+   "nombre": "Metformina",
+   "presentacion": "850 mg x 60 comprimidos",
+   "esperado": "otra_presentacion",
+   "nota": "dos concentraciones distintas"
+  },
+  {
+   "id": "ajustes-297",
+   "grupo": "ajustes",
+   "texto": "Metformina",
+   "nombre": "Metformina",
+   "presentacion": "850 mg comprimidos",
+   "esperado": "autorizada",
+   "nota": "el ítem no dice concentración"
+  },
+  {
+   "id": "ajustes-298",
+   "grupo": "ajustes",
+   "texto": "Metformina comprimidos",
+   "nombre": "Metformina",
+   "presentacion": "comprimidos",
+   "esperado": "autorizada",
+   "nota": "ninguno dice concentración"
+  },
+  {
+   "id": "ajustes-299",
+   "grupo": "ajustes",
+   "texto": "Lactulosa jarabe 200 ml",
+   "nombre": "Lactulosa",
+   "presentacion": "jarabe",
+   "esperado": "autorizada",
+   "nota": "un volumen solo no es concentración"
+  },
+  {
+   "id": "ajustes-300",
+   "grupo": "ajustes",
+   "texto": "Ambroxol jarabe 120 ml",
+   "nombre": "Ambroxol",
+   "presentacion": "jarabe",
+   "esperado": "autorizada",
+   "nota": "un volumen solo no es concentración"
+  },
+  {
+   "id": "ajustes-301",
+   "grupo": "ajustes",
+   "texto": "Timolol 5 ml",
+   "nombre": "Timolol",
+   "presentacion": "colirio",
+   "esperado": "autorizada",
+   "nota": "un volumen solo no es concentración"
+  },
+  {
+   "id": "ajustes-302",
+   "grupo": "ajustes",
+   "texto": "Tramadol gotas 20 ml",
+   "nombre": "Tramadol",
+   "presentacion": "gotas",
+   "esperado": "autorizada",
+   "nota": "un volumen solo no es concentración"
+  },
+  {
+   "id": "ajustes-303",
+   "grupo": "ajustes",
+   "texto": "Lactulosa jarabe 1 litro",
+   "nombre": "Lactulosa",
+   "presentacion": "jarabe",
+   "esperado": "autorizada",
+   "nota": "los litros tampoco son concentración"
+  },
+  {
+   "id": "ajustes-304",
+   "grupo": "ajustes",
+   "texto": "Ibuprofeno 100 mg/5 ml jarabe",
+   "nombre": "Ibuprofeno",
+   "presentacion": "jarabe",
+   "esperado": "a_revisar",
+   "nota": "los mg sí son concentración que el formulario no dice"
+  },
+  {
+   "id": "ajustes-305",
+   "grupo": "ajustes",
+   "texto": "Insulina NPH 100 UI/ml 10 ml",
+   "nombre": "Insulina NPH",
+   "presentacion": "frasco",
+   "esperado": "a_revisar",
+   "nota": "100 UI/ml es concentración que el formulario no dice"
+  },
+  {
+   "id": "ajustes-306",
+   "grupo": "ajustes",
+   "texto": "Metformina 850 mg frasco",
+   "nombre": "Metformina",
+   "presentacion": "850 mg comprimidos",
+   "esperado": "a_revisar",
+   "nota": "frasco solo no es comprimido"
+  },
+  {
+   "id": "ajustes-307",
+   "grupo": "ajustes",
+   "texto": "Metformina 850 mg comprimidos",
+   "nombre": "Metformina",
+   "presentacion": "850 mg frasco",
+   "esperado": "a_revisar",
+   "nota": "comprimido contra frasco solo"
+  },
+  {
+   "id": "ajustes-308",
+   "grupo": "ajustes",
+   "texto": "Losartan 50 mg frasco",
+   "nombre": "Losartan",
+   "presentacion": "50 mg capsulas",
+   "esperado": "a_revisar",
+   "nota": "frasco solo no es cápsula"
+  },
+  {
+   "id": "ajustes-309",
+   "grupo": "ajustes",
+   "texto": "Losartan 50 mg capsulas",
+   "nombre": "Losartan",
+   "presentacion": "50 mg frasco",
+   "esperado": "a_revisar",
+   "nota": "cápsula contra frasco solo"
+  },
+  {
+   "id": "ajustes-310",
+   "grupo": "ajustes",
+   "texto": "Metformina 850 mg frasco x 30 comprimidos",
+   "nombre": "Metformina",
+   "presentacion": "comprimidos 850 mg",
+   "esperado": "autorizada",
+   "nota": "frasco con comprimidos en el mismo texto"
+  },
+  {
+   "id": "ajustes-311",
+   "grupo": "ajustes",
+   "texto": "Metformina 850 mg ER",
+   "nombre": "Metformina",
+   "presentacion": "850 mg liberación extendida",
+   "esperado": "autorizada",
+   "nota": "ER y liberación extendida son la misma familia"
+  },
+  {
+   "id": "ajustes-312",
+   "grupo": "ajustes",
+   "texto": "Metformina 850 mg liberación sostenida",
+   "nombre": "Metformina",
+   "presentacion": "850 mg XR",
+   "esperado": "autorizada",
+   "nota": "liberación sostenida es prolongada"
+  },
+  {
+   "id": "ajustes-313",
+   "grupo": "ajustes",
+   "texto": "Metformina 850 mg liberación extendida",
+   "nombre": "Metformina",
+   "presentacion": "850 mg",
+   "esperado": "a_revisar",
+   "nota": "liberación extendida solo del ítem"
+  }
+ ]
+}
